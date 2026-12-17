@@ -48,168 +48,163 @@ label=\textbullet
 \end{tabular*}\par\vspace{-1pt}
 }
 
+% \proj{Title}{repo}{tools}{bullet}
+\newcommand{\proj}[4]{%
+\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\textbf{#1} & \href{https://github.com/ahmad-bensalah/#2}{\small\color{accent}github.com/ahmad-bensalah/#2} \\
+\end{tabular*}\par\vspace{-1pt}
+{\small\textit{#3}}\par\vspace{-1pt}
+\begin{itemize}\item #4\end{itemize}
+}
+
+% \group{Subsection title}
+\newcommand{\group}[1]{\vspace{3pt}{\color{accent}\bfseries\small\scshape #1}\par\vspace{-1pt}}
+
 \begin{document}
 
 % ======================= HEADER =======================
 \begin{center}
-{\Huge\scshape\color{accent} Ahmad Bensalah}\\[3pt]
+{\Huge\scshape\color{accent} Ahmad Bensalah}\\[2pt]
+{\large\color{accent} Data Engineer -- DataOps \& Agentic AI}\\[3pt]
 \small
 +216 40 541 086 $|$
 \href{mailto:ahmad.bensalah.contact@gmail.com}{ahmad.bensalah.contact@gmail.com} $|$
-\href{https://www.linkedin.com/in/ahmad-bensalah}{LinkedIn - Ahmad Bensalah} $|$
-\href{https://github.com/ahmad-bensalah}{GitHub - ahmad-bensalah}\\[1pt]
-Sfax, Tunisia \,$\cdot$\, open to relocation in Europe
+\href{https://www.linkedin.com/in/ahmad-bensalah}{linkedin.com/in/ahmad-bensalah} $|$
+\href{https://github.com/ahmad-bensalah}{github.com/ahmad-bensalah}\\[1pt]
+Sfax, Tunisia \,$\cdot$\, open to relocation in Europe \,$\cdot$\, \href{https://ahmad-bensalah.com}{ahmad-bensalah.com}
 \end{center}
 
 \vspace{-6pt}
 
-% ======================= PROFILE =======================
 \section{Profile}
 
 {\small
-Data Engineering student (Faculty of Sciences of Sfax, graduating 2027),
-\textbf{seeking a 6-month final-year internship (PFE) starting February 2027}
-in \textbf{DevOps, Cloud or MLOps}. Experienced in deploying multi-tenant
-\textbf{Kubernetes platforms}, automating infrastructure with
-\textbf{IaC and GitOps}, and designing AI agents, agentic AI workflows
-and RAG architectures.
+Engineering student in Data Engineering (Master's level, graduating in 2027), passionate about building data and artificial intelligence platforms. I am especially interested in data engineering, taking AI models to production and building intelligent agents that rely on reliable, verifiable sources. Microsoft DP-700 certified, I enjoy teamwork, solving complex problems and turning ideas into working technical solutions.
+\textbf{Seeking a 6-month final-year internship (PFE) starting February 2027.}
 \par}
 
-% ======================= EXPERIENCE =======================
 \section{Professional Experience}
 \small
 
 \entry
-{OLIVESOFT -- MLOps \& DevOps Intern\textnormal{\textit{\small, Sfax}}}
+{OLIVESOFT -- MLOps \& Data Intern\textnormal{\textit{\small, Sfax}}}
 {Jun -- Aug 2026}{}{}
 \begin{itemize}
-\item Designed and deployed a \textbf{Kubeflow platform} on a private cloud
-(Proxmox, Terraform, Ansible, Kubernetes) to pool AI resources across
-several research teams (LAMBDA unit).
+\item Built a Kubeflow and MLflow platform on a private cloud (Proxmox, Terraform, Ansible, Kubernetes) for several research teams, with GitLab OIDC; managed MinIO object storage and per-user isolated S3 buckets; tracked pipeline lineage in Elyra; a scheduler based on Kubernetes Jobs cut GPU idle time by 80\%.
 \end{itemize}
 
 \entry
-{Diwan FM -- DevOps Engagement\textnormal{\textit{\small, Tunisia}}}
-{Apr 2026}{}{}
+{LambdaLab \& HPC Centre (FSS) -- Kubernetes Operations Apprentice\textnormal{\textit{\small, Sfax}}}
+{Aug 2025 -- Jan 2026}{}{}
 \begin{itemize}
-\item Contributed to deploying the \textbf{Diwan Sport} platform on an
-on-premises datacenter: infrastructure provisioning and \textbf{CI/CD}
-pipeline automation.
+\item Built a Kubernetes SaaS offer for data platforms and AI infrastructure: Proxmox VE, GPUs managed with the NVIDIA GPU Operator, LLM serving with vLLM, Kubeflow (GPU), monitoring with Zabbix and Grafana.
 \end{itemize}
 
 \entry
-{SIFAST -- DevSecOps Intern\textnormal{\textit{\small, Sfax}}}
+{SIFAST -- DevOps Intern\textnormal{\textit{\small, Sfax}}}
 {Jul -- Aug 2025}{}{}
 \begin{itemize}
-\item Built a fully automated \textbf{DevSecOps pipeline} for Spring Boot
-applications: GitOps, continuous deployment, centralized monitoring,
-real-time alerting and integrated security scanning.
+\item Built a Jenkins CI/CD pipeline for a Java Spring Boot application (Maven) in an agile team: security scanning, GitOps deployment and monitoring; added an AI agent that monitors builds and analyses the causes of failures.
 \end{itemize}
 
 \entry
-{Orange Djagora Fablab -- Full Stack Intern\textnormal{\textit{\small, Sfax}}}
+{Orange Djagora Fablab -- Full Stack Developer Intern\textnormal{\textit{\small, Tunisia}}}
 {Jul 2024}{}{}
 \begin{itemize}
-\item Developed a web platform recommending tourist itineraries using
-cosine similarity (Angular, Django).
+\item Built a route recommendation web application (Angular, Django, REST API) as a team, in sprints.
 \end{itemize}
 
-% ======================= SKILLS =======================
 \section{Technical Skills}
 \small
 
 \begin{tabular}{@{}p{4.1cm}@{}p{\dimexpr\textwidth-4.1cm\relax}@{}}
-\textbf{Cloud \& orchestration}
-& Kubernetes, Docker, Helm, Kubeflow, KServe, MLflow, Proxmox, Longhorn, AWS (EKS), Azure (AKS), GCP (GKE) \\
-\textbf{IaC \& CI/CD}
-& Terraform, Ansible, ArgoCD, GitHub Actions, Jenkins \\
-\textbf{Observability \& security}
-& Prometheus, Grafana, OpenTelemetry, Trivy, SonarQube, Vault, Kyverno \\
-\textbf{Generative \& Agentic AI}
-& LangChain, LangGraph, n8n, CrewAI, RAG, MCP, ChromaDB, LLM orchestration, multi-agent systems \\
-\textbf{Networking}
-& Istio, VPC, VPN/IPSec, DNS, load balancing \\
-\textbf{Languages \& frameworks}
-& Python, Bash, SQL, Java \quad \textit{Frameworks:} FastAPI, Django, Spring Boot \\
-\textbf{Methodologies}
-& GitOps, MLOps, DataOps, DevSecOps, LLMOps, Agile/Scrum \\
+\textbf{DataOps \& data}
+& Python, SQL; Kafka, Redpanda, Flink, Airflow, dbt, n8n; Delta Lake, Iceberg, medallion architecture; OpenLineage, SQLGlot; data quality (rules, quarantine); Hadoop (HDFS, YARN), Hive, HBase \\
+\textbf{Storage \& analytics}
+& PostgreSQL, Neo4j, DuckDB, Elasticsearch, Redis; MinIO, SeaweedFS (S3); Qdrant, ChromaDB; Apache Superset, Grafana, Kibana \\
+\textbf{Agentic AI}
+& LangGraph, LiteLLM, MCP, Ollama; hybrid RAG (BM25 + vectors, reranking), GraphRAG; evaluation (Ragas, DeepEval, Langfuse), LLM red teaming; human-in-the-loop approval; PyTorch, BERT, Llama 3 (LoRA) \\
+\textbf{Data science \& MLOps}
+& scikit-learn, XGBoost, SARIMAX; Kubeflow, MLflow, KServe, Elyra, vLLM, NVIDIA GPU Operator \\
+\textbf{DevOps \& cloud}
+& Git, GitHub Actions, Jenkins, Maven, GitOps (Argo CD), Helm; Docker, Kubernetes, Istio; Terraform, Ansible, Vagrant, Proxmox VE; Prometheus, Loki, Fluent Bit, Zabbix; Vault, Trivy, Semgrep, Harbor, Kyverno \\
+\textbf{Development}
+& FastAPI, Streamlit, React, Angular, Django, Spring Boot; Microsoft Teams and Slack bots \\
+\textbf{Methods}
+& Agile / Scrum (sprints, Jira, OpenProject, Kanban), design thinking, teamwork, problem solving \\
 \end{tabular}
 
-% ======================= PROJECTS =======================
 \section{Projects}
 \small
 
-\entry
-{Multi-Tenant MLOps Platform \& Self-Service Portal}
-{}{\small Proxmox, Terraform, Ansible, MicroK8s, Kubeflow, Istio, Longhorn, FastAPI}{}
-\begin{itemize}
-\item Deployed a \textbf{Kubeflow 1.10} cluster on Proxmox with Terraform/Ansible, Longhorn and Istio;
-built a FastAPI portal for multi-tenant onboarding with SSO, RBAC, CPU/RAM/GPU quotas and pipeline pre-provisioning.
-\end{itemize}
+\group{DataOps and data platforms}
+\proj{SolarSkies: batch and streaming solar data lakehouse}{SolarSkies}{Python, Redpanda, Delta Lake, SeaweedFS (S3), DuckDB, Apache Superset}
+{Personal project. Plant API polled every 5 minutes through Redpanda, plus monthly PV and weather files, landed in a bronze layer; silver layer with data quality rules, quarantine and MERGE; gold layer (daily yield, performance ratio) in Superset; lineage, catalogue and Delta demos (schema evolution, time travel, GDPR delete with VACUUM, OPTIMIZE and Z-order).}
+\proj{Konan: data lineage copilot for Airflow, Spark and dbt}{Konan}{Python, Neo4j, OpenLineage, dbt, SQLGlot, FastAPI, GraphRAG, MCP}
+{One Neo4j lineage graph down to the column; GraphRAG copilot in English and French that answers only from the graph and says so when it cannot; 11 read-only MCP tools, PII columns guarded; evaluated on 34 questions: exact context recall of 0.97 vs 0.41 and 0.56 for two plain RAG baselines, Ragas faithfulness of 0.93.}
+\proj{WriteOps: news lakehouse and AI writing agents}{WriteOps}{Kafka, Flink, Iceberg, LangGraph, Qdrant, Langfuse, DeepEval, Ragas}
+{Team project: GDELT news and press releases through Kafka and Flink into an Iceberg lakehouse (bronze, silver, gold); LangGraph agent that writes and fact-checks with RAG (Qdrant); journalists' corrections improve the prompts, after evaluation (Langfuse, DeepEval, Ragas) and human approval.}
+\proj{LambdaCast: solar production monitoring and forecasting}{LambdaCast}{n8n, PostgreSQL, SARIMAX, XGBoost, FastAPI, LangGraph, LiteLLM, MCP, Docker}
+{n8n workflows collect plant, weather and air-quality data into PostgreSQL; AR, ARX, SARIMAX and XGBoost models (test R$^2$ of 0.973); FastAPI dashboard; LangGraph agent with a 7-tool MCP server that queries the data and runs forecasts.}
+\proj{KubeOlive: multi-tenant data and AI platform as code}{KubeOlive}{Proxmox VE, Terraform, Ansible, Kubernetes, Kubeflow, MLflow, KServe, Istio, Dex, MinIO}
+{Infrastructure provisioned end to end with Terraform and Ansible; Kubeflow with MLflow and KServe model serving; multi-tenancy (GitLab OAuth2 through Dex, Istio), private MinIO storage per user, Longhorn volumes.}
+\proj{HAC -- Hadoop As Code: big data cluster as code}{HAC}{Proxmox VE, Terraform, Ansible, Hadoop (HDFS, YARN), Hive, HBase, ZooKeeper, Kafka}
+{3-node cluster built entirely as code: Terraform creates the VMs on Proxmox, Ansible installs HDFS, YARN, Hive and HBase in high availability, a 3-node ZooKeeper quorum and 3 Kafka brokers; one idempotent playbook per lab.}
 
-\entry
-{SRE Copilot: AI Agent-Driven GitOps Remediation}
-{}{\small AKS, n8n, Azure OpenAI, ArgoCD, Prometheus, Kyverno}{}
-\begin{itemize}
-\item AI agent that triages alerts, investigates read-only and proposes a runbook. Every fix goes through a
-\textbf{GitOps PR} validated by CI (Helm, Kyverno) and deployed by ArgoCD, with \textbf{automatic rollback} and a generated post-mortem.
-\end{itemize}
+\group{Agentic AI}
+\proj{TendOlive: LLM agents and Microsoft Teams bot (1\textsuperscript{st} prize, CSTAM 3.0)}{TendOlive}{n8n, LLM agents, hybrid RAG (BM25 + E5), FastAPI, Microsoft Teams bot, Docker}
+{Teams bot that answers the sales team's questions from a RAG pipeline (nDCG@5 = 0.90); figures are computed by code, never by the LLM; 223/223 edge cases passed.}
+\proj{Aegis: secure RAG assistant and AI agent}{Aegis}{Python, FastAPI, LangGraph, ChromaDB, Ollama, MCP, Microsoft Entra ID}
+{Hybrid search (vectors + BM25, reranking) with verified citations; LangGraph agent with allow-listed tools (MCP) and human approval; role-based permissions, prompt-injection defence, audit log; tracks tokens, latency and cost of every call; offline evaluation in CI.}
+\proj{ABS-Agent: AI agent that finds the root cause of incidents}{ABS-Agent}{Python, LiteLLM, Kubernetes API, Prometheus, Alertmanager, Loki, Docker, GitOps}
+{On each alert, the agent investigates with read-only tools in a sandbox (Kubernetes API, Prometheus, Loki), writes a root-cause analysis backed by the commands and their outputs, then proposes a fix with its risk level and a rollback plan; every change goes through a pull request approved by a human.}
+\proj{Leadsman: SRE agent for Kubernetes (in progress, alpha)}{Leadsman}{Python, LangGraph, FastAPI, Helm, PromQL, LogQL, React, Slack, Argo CD}
+{A LangGraph coordinator and sub-agents read pods, events, logs, metrics and deployment history, name the root cause and propose a fix from 27 playbooks; server-side dry run then human approval (CLI, web or Slack); 5 injectable failure scenarios on Kind.}
+\proj{ABS-LLM: automated testing of LLM assistants (red teaming)}{ABS-LLM}{Python, Streamlit, REST API, Redis, Prometheus, Grafana}
+{Tests system prompts against 12 attack categories (jailbreak, prompt injection, safety, multi-turn); ensemble judge (detectors + LLM judge); Redis job queue, Prometheus/Grafana metrics, PDF reports; CI quality gate that fails the pipeline below a threshold.}
+\proj{ABS-logsLLM: log anomaly detection with LLMs}{ABS-logsLLM}{Python, PyTorch, BERT, Llama 3 8B (LoRA), scikit-learn, GitHub Actions}
+{Built on LogLLM: BERT encodes each log line, Llama 3 classifies the sequence (HDFS, BGL, Liberty, Thunderbird); I added a scriptable evaluation command, JSON metric reports, unit tests and CI.}
 
-\entry
-{n8n AI Agents: AI DevPortal (GKE) and Teams ChatOps (EKS)}
-{}{\small n8n, Vertex AI, AWS Bedrock, ArgoCD/Rollouts, Kyverno, AWS IAM}{}
-\begin{itemize}
-\item \textbf{DevPortal}: natural-language requests turned into validated blueprints (never free-form YAML), Kyverno dry-run, auto-expiring ephemeral environments.
-\item \textbf{ChatOps}: Teams bot with plan/execute modes, safelist-based plans, \textbf{human approval}, append-only audit log, canary with automatic rollback.
-\end{itemize}
+\group{DevOps and security}
+\proj{DevSecOps-Platform: secure CI/CD on Kubernetes}{DevSecOps-Platform}{Ansible, Vagrant, Kubernetes, Jenkins, Trivy, Semgrep, Gitleaks, Vault, Harbor, Kyverno}
+{Cluster built by 22 Ansible roles; secret scanning, SAST and image scanning on every push before publishing to Harbor; dynamic Vault secrets, least-privilege RBAC, Kyverno policies.}
+\proj{ABS-EFK: centralised logging on Kubernetes}{ABS-EFK}{Vagrant, kubeadm, Kubernetes, CRI-O, Calico, Kustomize, Elasticsearch, Fluent Bit, Kibana}
+{Reproducible Kubernetes cluster with a hardened EFK stack: Fluent Bit as a DaemonSet, Elasticsearch as a StatefulSet with ILM rotation (7 days), zero-trust NetworkPolicy, least-privilege accounts, dev and prod overlays.}
 
-\entry
-{SignBridge: Tunisian Dialect $\leftrightarrow$ Sign Language Translation}
-{}{\small Azure AKS, ACR, FastAPI, STT/TTS, BiLSTM, MediaPipe}{}
-\begin{itemize}
-\item Inclusive real-time AI solution on AKS (speech $\rightarrow$ sign language and back) built as microservices.
-\end{itemize}
-
-% ======================= EDUCATION =======================
 \section{Education}
 \small
 
 \entry
 {Faculty of Sciences of Sfax (FSS)}
 {2022 -- 2027 (expected)}
-{Engineering Degree in Data Engineering (5-year program), after integrated preparatory cycle (2 years)}
+{National Engineering Degree in Data Engineering (Master's level)}
 {Sfax, Tunisia}
 
 \entry
-{Lyc\'ee Mahmoud Megdiche}
+{Lycée Mahmoud Megdiche}
 {2022}
-{Baccalaureate in Mathematics, with Honors}
+{Baccalaureate in Mathematics, with Honours}
 {Sfax, Tunisia}
 
-% ======================= PUBLICATIONS =======================
-\section{Publications, Awards \& Leadership}
+\section{Publication, Awards \& Leadership}
 \small
 
 \begin{itemize}
-\item \textbf{Publication:}
-\textit{``Dual-Core Defense: A Neuro-Symbolic Generative Framework
-for Automated Detection of Zero-Day Hardware Vulnerabilities in
-SoC Designs''}, IEEE IECON 2026, Doha (paper accepted).
-\item \textbf{1st Prize}, IEEE WIEACT 4.0 Challenge; \textbf{2nd Prize}, IEEE PESTGM 7.0 (national congresses).
+\item \textbf{Publication:} \textit{``Dual-Core Defense: A Neuro-Symbolic Generative Framework for Automated Detection of Zero-Day Hardware Vulnerabilities in SoC Designs''}, IEEE IECON 2026, Doha (paper accepted).
+\item \textbf{1st Prize}, CSTAM 3.0 technical challenge; \textbf{1st Prize}, IEEE WIEACT 4.0; \textbf{2nd Prize}, IEEE PESTGM 7.0.
 \item \textbf{Competitive programming:} IEEEXtreme 18, 19 \& 20; TCPC 2023 \& 2024.
 \item \textbf{Chair}, IEEE CIS FSS (2025--2026); \textbf{HR Lead}, GDSC FSS (2024--2025); \textbf{Treasurer}, IEEE FSS SB (2024--2025).
 \end{itemize}
 
-% ======================= CERTIFICATIONS =======================
 \section{Certifications \& Languages}
 \small
 
 \begin{tabular}{@{}p{4.1cm}@{}p{\dimexpr\textwidth-4.1cm\relax}@{}}
 \textbf{Certifications}
-& Certified Kubernetes Administrator (Linux Foundation) -- \textit{in progress}
-$\;\cdot\;$ NVIDIA Fundamentals of Deep Learning \\
+& Microsoft Azure DP-700 -- Fabric Data Engineer Associate $\;\cdot\;$ NVIDIA Fundamentals of Deep Learning $\;\cdot\;$ Cisco CyberOps Associate $\;\cdot\;$ CKA (\textit{in progress}) \\
 \textbf{Languages}
-& Arabic (native) $\;\cdot\;$ French (C1) $\;\cdot\;$ English (B2, Cambridge FCE) $\;\cdot\;$ German (A2) \\
+& Arabic (native) $\;\cdot\;$ French (C1) $\;\cdot\;$ English (C1, Cambridge B2 First) \\
 \textbf{Interests}
 & Chess, padel, football, camping \\
 \end{tabular}

@@ -1,232 +1,212 @@
-% ============================================================
-%  CV Ahmad Bensalah : replica of the HTML version (A4, 1 page)
-%  Compile with:  pdflatex cv_ahmad_bensalah.tex   (run twice)
-%  Needs: photo.jpg in the same folder (the photo from the HTML)
-%  Needs package: fontawesome5 (icons)
-% ============================================================
-\documentclass[a4paper]{article}
+\documentclass[a4paper,10pt]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[scaled=1]{helvet}          % Arial-like font
-\renewcommand{\familydefault}{\sfdefault}
-\usepackage{xcolor}
-\usepackage{graphicx}
-\usepackage{tikz}
-\usepackage{eso-pic}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[english]{babel}
+\usepackage[margin=1.35cm, top=0.9cm, bottom=0.8cm]{geometry}
+\usepackage{titlesec}
 \usepackage{enumitem}
-\usepackage{fontawesome5}
 \usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\input{glyphtounicode}
+\pdfgentounicode=1
 
-% ---------- Page geometry (1px = 0.2646mm, HTML page = 794px = 210mm) ----------
-\usepackage[paperwidth=210mm,paperheight=297mm,
-  left=7.41mm,right=7.41mm,top=42.23mm,bottom=4.8mm,
-  noheadfoot,nomarginpar]{geometry}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0pt}
-\setlength{\topskip}{0pt}
+\setlength{\tabcolsep}{0pt}
+\raggedbottom
+\raggedright
+\urlstyle{same}
+\linespread{0.97}
 
-% ---------- Colors (same as CSS variables) ----------
-\definecolor{navy}{HTML}{303846}
-\definecolor{headingc}{HTML}{1F2D52}
-\definecolor{mutedc}{HTML}{5C6066}
-\definecolor{linec}{HTML}{E4E4E4}
-\definecolor{headlinec}{HTML}{DFE5F3}
-\definecolor{contactc}{HTML}{A9B3CC}
-\definecolor{textc}{HTML}{1A1A1A}
-\color{textc}
+\definecolor{accent}{HTML}{1F3A5F}
 
-% ---------- Helper commands (px -> pt: x0.75) ----------
-\newcommand{\SecHead}[1]{{\color{headingc}\fontsize{12.44pt}{15.25pt}\selectfont #1\par}\vspace{4.20pt}}
-\newcommand{\SH}[1]{{\color{headingc}\fontsize{11.24pt}{14.41pt}\selectfont #1\par}\vspace{4.20pt}}
-\newcommand{\secsep}{\par\vspace{6.00pt}{\color{linec}\hrule height 0.75pt}\vspace{6.00pt}}
-\newcommand{\sidesep}{\par\vspace{6.00pt}{\color{linec}\hrule height 0.75pt}\vspace{6.00pt}}
-\newcommand{\muted}[1]{{\color{mutedc}\fontsize{8.19pt}{11.02pt}\selectfont #1}}
-\newcommand{\jp}[1]{{\fontsize{8.19pt}{11.19pt}\selectfont #1\par}}
-\newcommand{\jobend}{\vspace{6.00pt}}
+\titleformat{\section}
+{\color{accent}\scshape\large\bfseries}
+{}{0em}{}
+[\color{accent}\titlerule]
 
-\newlength{\tmpw}
-% Row: title on the left, date on the right (flex space-between)
-\newcommand{\jobrow}[2]{%
-  \settowidth{\tmpw}{\fontsize{8.51pt}{12.58pt}\selectfont #2}%
-  \noindent\begin{minipage}[t]{\dimexpr\linewidth-\tmpw-7.5pt\relax}%
-    \raggedright\fontsize{8.51pt}{12.58pt}\selectfont #1%
-  \end{minipage}\hfill
-  \begin{minipage}[t]{\tmpw}\fontsize{8.51pt}{12.58pt}\selectfont #2\end{minipage}\par
-  \vspace{3pt}}
-\newcommand{\jobrowsolo}[1]{%
-  {\fontsize{8.51pt}{12.58pt}\selectfont #1\par}\vspace{3pt}}
-\newcommand{\company}[1]{{\color{mutedc}\fontsize{8.19pt}{11.02pt}\selectfont #1\par}\vspace{3.00pt}}
+\titlespacing*{\section}{0pt}{5pt}{2pt}
 
-% Bullet list: font size, line height, left margin
-\newenvironment{pubul}[3]{%
-  \fontsize{#1}{#2}\selectfont
-  \begin{itemize}[leftmargin=#3,labelsep=3pt,label=\textbullet,itemsep=3.00pt,
-                  topsep=0pt,parsep=0pt,partopsep=0pt]}%
-  {\end{itemize}\vspace{3.00pt}}
+\setlist[itemize]{
+leftmargin=0.35cm,
+topsep=1pt,
+partopsep=0pt,
+itemsep=0.6pt,
+parsep=0pt,
+label=\textbullet
+}
 
-% Sidebar skill line
-\newcommand{\sk}[2]{{\fontsize{7.86pt}{11.02pt}\selectfont\textcolor{mutedc}{#1 : }#2\par}\vspace{4.50pt}}
+% \entry{Title}{Date}{Subtitle}{Location}
+\newcommand{\entry}[4]{%
+\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\textbf{#1} & \textbf{\small #2} \\
+\ifstrempty{#3#4}{}{\textit{\small #3} & \textit{\small #4} \\}
+\end{tabular*}\par\vspace{-1pt}
+}
 
-% ---------- Header (navy band, photo, identity) ----------
-\AddToShipoutPictureBG*{\AtPageUpperLeft{%
-\begin{tikzpicture}[overlay]
-  \fill[navy] (0,0) rectangle (250mm,-38mm);          % was -33.07mm
-  \begin{scope}
-    \clip (0,0) rectangle (36mm,-38mm);
-    \node[anchor=north west,inner sep=0] at (0,0)      % top-aligned, not centered
-      {\includegraphics[width=36mm]{photo.jpg}};
-  \end{scope}
-  \node[anchor=north west,inner sep=0,text width=180.2mm,align=left,text=white]
-    at (43.4mm,-7.5mm) {%
-    {\fontsize{20.25pt}{22.5pt}\selectfont Ahmad Bensalah\par}
-    \vspace{15pt}                                        % was 3pt  (name -> headline)
-    {\fontsize{8.6pt}{11.25pt}\selectfont\color{headlinec}%
-      Recherche stage de fin d’études (PFE) DevOps / IA / MLOps · 6 mois dès février 2027\par}
-    \vspace{11pt}                                       % was 6.75pt (headline -> contacts)
-    {\fontsize{7.2pt}{9pt}\selectfont\color{contactc}%
-      \href{tel:+21640541086}{\textcolor{contactc}{\faPhone\hspace{3.75pt}+216 40 541 086}}\hspace{9.75pt}%
-      \href{mailto:ahmad.bensalah.contact@gmail.com}{\textcolor{contactc}{\faEnvelope\hspace{3.75pt}ahmad.bensalah.contact@gmail.com}}\hspace{9.75pt}%
-      \href{https://www.linkedin.com/in/ahmad-bensalah}{\textcolor{contactc}{\faLinkedinIn\hspace{3.75pt}linkedin}}\hspace{9.75pt}%
-      \href{https://github.com/ahmad-bensalah}{\textcolor{contactc}{\faGithub\hspace{3.75pt}github}}\hspace{9.75pt}%
-      \textcolor{contactc}{\faMapMarker*\hspace{3.75pt}Sfax, Tunisie · mobilité en Europe}\par}
-  };
-\end{tikzpicture}}}
+% \proj{Title}{repo}{tools}{bullet}
+\newcommand{\proj}[4]{%
+\vspace{2pt}
+\begin{tabular*}{\textwidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\textbf{#1} & \href{https://github.com/ahmad-bensalah/#2}{\small\color{accent}github.com/ahmad-bensalah/#2} \\
+\end{tabular*}\par\vspace{-1pt}
+{\small\textit{#3}}\par\vspace{-1pt}
+\begin{itemize}\item #4\end{itemize}
+}
 
-% ============================================================
+% \group{Subsection title}
+\newcommand{\group}[1]{\vspace{3pt}{\color{accent}\bfseries\small\scshape #1}\par\vspace{-1pt}}
+
 \begin{document}
 
-% ---------------- MAIN COLUMN ----------------
-\newsavebox{\mainbox}
-\newsavebox{\sidebox}
+% ======================= HEADER =======================
+\begin{center}
+{\Huge\scshape\color{accent} Ahmad Bensalah}\\[2pt]
+{\large\color{accent} Data Engineer -- DataOps et IA agentique}\\[3pt]
+\small
++216 40 541 086 $|$
+\href{mailto:ahmad.bensalah.contact@gmail.com}{ahmad.bensalah.contact@gmail.com} $|$
+\href{https://www.linkedin.com/in/ahmad-bensalah}{linkedin.com/in/ahmad-bensalah} $|$
+\href{https://github.com/ahmad-bensalah}{github.com/ahmad-bensalah}\\[1pt]
+Sfax, Tunisie \,$\cdot$\, mobilité en Europe \,$\cdot$\, \href{https://ahmad-bensalah.com}{ahmad-bensalah.com}
+\end{center}
 
-\sbox{\mainbox}{\begin{minipage}[t]{129.05mm}\raggedright
+\vspace{-6pt}
 
-% ---- Profil ----
-\SecHead{Profil}
-{\fontsize{8.51pt}{12.71pt}\selectfont
-Étudiant ingénieur en Data Engineering (FSS, diplôme 2027), à la recherche d’un \textbf{PFE de 6 mois dès février 2027} en \textbf{DevOps, Cloud ou MLOps}. Expérience dans le déploiement de \textbf{plateformes Kubernetes} multi-tenant, l’automatisation des infrastructures via l’Infrastructure as Code (IaC) et le GitOps, ainsi que dans la conception d’agents IA, de workflows Agentic AI et d’architectures RAG.\par}
-\secsep
+\section{Profil}
 
-% ---- Formation ----
-\SecHead{Formation}
-\jobrow{\textbf{Cycle ingénieur en Data Engineering (Bac+5)} · \muted{Faculté des Sciences de Sfax}}{2024 – 2027}
-\vspace{3pt}
-\jobrow{\textbf{Cycle préparatoire intégré} · \muted{Faculté des Sciences de Sfax}}{2022 – 2024}
-\jobrow{\textbf{Baccalauréat en Mathématiques, mention Bien} · \muted{Lycée Mahmoud Megdiche, Sfax}}{2022}
-\secsep
+{\small
+Étudiant ingénieur en Data Engineering (Bac+5, diplôme prévu en 2027), passionné par la conception de plateformes de données et d'intelligence artificielle. Je m'intéresse particulièrement à l'ingénierie des données, à l'industrialisation des modèles d'IA et au développement d'agents intelligents reposant sur des sources fiables et vérifiables. Certifié Microsoft DP-700, j'apprécie le travail en équipe, la résolution de problèmes complexes et la concrétisation de solutions techniques.
+\textbf{Je recherche un stage de fin d'études (PFE) de 6 mois à partir de février 2027.}
+\par}
 
-% ---- Expérience professionnelle ----
-\SecHead{Expérience professionnelle}
+\section{Expérience professionnelle}
+\small
 
-\jobrow{\textbf{Stagiaire MLOps \& DevOps} · \muted{OLIVESOFT, Sfax, Tunisie}}{Juin – Août 2026}
-\jp{Conçu et déployé une plateforme \textbf{Kubeflow} sur cloud privé (Proxmox, Terraform, Ansible, Kubernetes) pour mutualiser les ressources IA de plusieurs équipes de recherche (unité \href{https://lambdalab.org}{\textcolor{headingc}{LAMBDA}}).}
-\jobend
+\entry
+{OLIVESOFT -- Stagiaire MLOps \& Data\textnormal{\textit{\small, Sfax}}}
+{juin -- août 2026}{}{}
+\begin{itemize}
+\item Plateforme Kubeflow et MLflow en cloud privé (Proxmox, Terraform, Ansible, Kubernetes) pour plusieurs équipes de recherche, avec GitLab OIDC ; gestion du stockage objet MinIO et des buckets S3 isolés par utilisateur ; suivi du lignage des pipelines dans Elyra ; un ordonnanceur à base de Jobs Kubernetes a réduit l'inactivité des GPU de 80 \%.
+\end{itemize}
 
-\jobrow{\textbf{Mission DevOps} · \muted{Diwan FM, Tunisie}}{Avril 2026}
-\jp{Participé au déploiement de la plateforme Diwan Sport sur un datacenter on-premise : provisionnement de l’infrastructure et automatisation des pipelines \textbf{CI/CD}.}
-\jobend
+\entry
+{LambdaLab et Centre HPC (FSS) -- Apprenti Kubernetes Operations\textnormal{\textit{\small, Sfax}}}
+{août 2025 -- janv. 2026}{}{}
+\begin{itemize}
+\item Offre Kubernetes en SaaS pour les plateformes de données et l'infrastructure IA : Proxmox VE, GPU gérés par NVIDIA GPU Operator, serving de LLM avec vLLM, Kubeflow (GPU), supervision Zabbix/Grafana.
+\end{itemize}
 
-\jobrow{\textbf{Stagiaire DevSecOps} · \muted{SIFAST, Sfax, Tunisie}}{Juil. – Août 2025}
-\jp{Mis en place un \textbf{pipeline DevSecOps} entièrement automatisé pour des applications Spring Boot : GitOps, déploiement continu, supervision centralisée, alertes en temps réel et analyse de sécurité intégrée.}
-\jobend
+\entry
+{SIFAST -- Stagiaire DevOps\textnormal{\textit{\small, Sfax}}}
+{juil. -- août 2025}{}{}
+\begin{itemize}
+\item Chaîne CI/CD Jenkins pour une application Java Spring Boot (Maven), au sein d'une équipe agile : analyse de sécurité, déploiement GitOps et monitoring ; agent IA de surveillance des builds qui analyse les causes d'échec.
+\end{itemize}
 
-\jobrow{\textbf{Stagiaire Full Stack} · \muted{Orange Djagora Fablab, Sfax, Tunisie}}{Juil. 2024}
-\jp{Développé une plateforme web de recommandation de circuits touristiques par similarité cosinus (Angular, Django).}
-\secsep
+\entry
+{Orange Djagora Fablab -- Stagiaire Développeur Full Stack\textnormal{\textit{\small, Tunisie}}}
+{juil. 2024}{}{}
+\begin{itemize}
+\item Application web de recommandation de circuits (Angular, Django, API REST), réalisée en équipe, en sprints.
+\end{itemize}
 
-% ---- Projets ----
-\SecHead{Projets}
+\section{Compétences techniques}
+\small
 
-\jobrowsolo{\textbf{Plateforme MLOps multi-tenant \& portail self-service}}
-\company{Proxmox, Terraform, Ansible, MicroK8s, Kubeflow, Istio, Longhorn, GitLab OIDC, FastAPI}
-\begin{pubul}{8.19pt}{11.19pt}{9.90pt}
-  \item Déployé un cluster \textbf{Kubeflow 1.10} sur Proxmox avec Terraform/Ansible, Longhorn et Istio.
-  \item Conçu un portail FastAPI pour l’onboarding multi-tenant, avec SSO, RBAC, quotas CPU/RAM/GPU et pré-provisionnement des pipelines.
-\end{pubul}
-\jobend
+\begin{tabular}{@{}p{4.1cm}@{}p{\dimexpr\textwidth-4.1cm\relax}@{}}
+\textbf{DataOps et données}
+& Python, SQL ; Kafka, Redpanda, Flink, Airflow, dbt, n8n ; Delta Lake, Iceberg, architecture médaillon ; OpenLineage, SQLGlot ; qualité des données (règles, quarantaine) ; Hadoop (HDFS, YARN), Hive, HBase \\
+\textbf{Stockage et analyse}
+& PostgreSQL, Neo4j, DuckDB, Elasticsearch, Redis ; MinIO, SeaweedFS (S3) ; Qdrant, ChromaDB ; Apache Superset, Grafana, Kibana \\
+\textbf{IA agentique}
+& LangGraph, LiteLLM, MCP, Ollama ; RAG hybride (BM25 + vecteurs, reranking), GraphRAG ; évaluation (Ragas, DeepEval, Langfuse), red teaming des LLM ; validation humaine ; PyTorch, BERT, Llama 3 (LoRA) \\
+\textbf{Data science et MLOps}
+& scikit-learn, XGBoost, SARIMAX ; Kubeflow, MLflow, KServe, Elyra, vLLM, NVIDIA GPU Operator \\
+\textbf{DevOps et cloud}
+& Git, GitHub Actions, Jenkins, Maven, GitOps (Argo CD), Helm ; Docker, Kubernetes, Istio ; Terraform, Ansible, Vagrant, Proxmox VE ; Prometheus, Loki, Fluent Bit, Zabbix ; Vault, Trivy, Semgrep, Harbor, Kyverno \\
+\textbf{Développement}
+& FastAPI, Streamlit, React, Angular, Django, Spring Boot ; bots Microsoft Teams et Slack \\
+\textbf{Méthodes}
+& Agile / Scrum (sprints, Jira, OpenProject, Kanban), design thinking, travail en équipe, résolution de problèmes \\
+\end{tabular}
 
-\jobrowsolo{\textbf{SRE Copilot : remédiation GitOps pilotée par un agent IA}}
-\company{AKS, n8n, Azure OpenAI, ArgoCD, Prometheus/Alertmanager, Kyverno}
-\begin{pubul}{8.19pt}{11.19pt}{9.90pt}
-  \item Agent IA (Azure OpenAI, LangChain, n8n) qui trie les alertes, investigue en lecture seule et propose un runbook. Toute remédiation passe par une \textbf{PR GitOps} validée par CI (Helm, Kyverno), déployée par ArgoCD, avec \textbf{rollback automatique} et post-mortem généré.
-\end{pubul}
-\jobend
+\section{Projets}
+\small
 
-\jobrowsolo{\textbf{Agents IA n8n : DevPortal IA (GKE) et ChatOps Teams (EKS)}}
-\company{n8n, Vertex AI, AWS Bedrock, ArgoCD/Rollouts, Kyverno, AWS IAM, Teams}
-\begin{pubul}{8.19pt}{11.19pt}{9.90pt}
-  \item \textbf{DevPortal IA} : demande en langage naturel traduite en blueprint validé (jamais de YAML libre), rendu Helm/Kustomize, dry-run Kyverno, expiration automatique des environnements éphémères.
-  \item \textbf{ChatOps Teams} : bot Teams (modes plan/execute), plan sans effet de bord issu d’une safelist versionnée, exécution après \textbf{approbation humaine}, audit append-only, canary avec rollback automatique.
-\end{pubul}
-\jobend
+\group{DataOps et plateformes de données}
+\proj{SolarSkies : lakehouse photovoltaïque batch et streaming}{SolarSkies}{Python, Redpanda, Delta Lake, SeaweedFS (S3), DuckDB, Apache Superset}
+{Projet personnel. API de la centrale interrogée toutes les 5 minutes via Redpanda et fichiers mensuels PV et météo vers la couche bronze ; couche silver avec règles de qualité, quarantaine et MERGE ; couche gold (rendement journalier, ratio de performance) dans Superset ; lignage, catalogue et démos Delta (évolution de schéma, time travel, effacement RGPD avec VACUUM, OPTIMIZE et Z-order).}
+\proj{Konan : copilote de lignage de données pour Airflow, Spark et dbt}{Konan}{Python, Neo4j, OpenLineage, dbt, SQLGlot, FastAPI, GraphRAG, MCP}
+{Graphe de lignage unique dans Neo4j, jusqu'à la colonne ; copilote GraphRAG en français et en anglais qui ne répond qu'à partir du graphe et le dit quand il ne sait pas ; serveur MCP de 11 outils en lecture seule, colonnes PII protégées ; évalué sur 34 questions : rappel du contexte exact de 0,97 contre 0,41 et 0,56 pour deux RAG classiques, fidélité Ragas de 0,93.}
+\proj{WriteOps : lakehouse d'actualités et agents IA de rédaction}{WriteOps}{Kafka, Flink, Iceberg, LangGraph, Qdrant, Langfuse, DeepEval, Ragas}
+{Projet en équipe : actualités GDELT et communiqués via Kafka et Flink vers un lakehouse Iceberg (bronze, silver, gold) ; agent LangGraph qui rédige et vérifie les faits par RAG (Qdrant) ; les corrections des journalistes améliorent les prompts, après évaluation (Langfuse, DeepEval, Ragas) et validation humaine.}
+\proj{LambdaCast : suivi et prévision de la production solaire}{LambdaCast}{n8n, PostgreSQL, SARIMAX, XGBoost, FastAPI, LangGraph, LiteLLM, MCP, Docker}
+{Workflows n8n qui collectent les données de la centrale, de la météo et de la qualité de l'air dans PostgreSQL ; modèles AR, ARX, SARIMAX et XGBoost (R$^2$ de test de 0,973) ; tableau de bord FastAPI ; agent LangGraph avec un serveur MCP de 7 outils qui interroge les données et lance des prévisions.}
+\proj{KubeOlive : plateforme data et IA multi-tenant en Infrastructure as Code}{KubeOlive}{Proxmox VE, Terraform, Ansible, Kubernetes, Kubeflow, MLflow, KServe, Istio, Dex, MinIO}
+{Infrastructure provisionnée de bout en bout en Terraform et Ansible ; Kubeflow avec MLflow et serving KServe ; multi-tenancy (GitLab OAuth2 via Dex, Istio), stockage MinIO privé par utilisateur, volumes Longhorn.}
+\proj{HAC -- Hadoop As Code : cluster big data en Infrastructure as Code}{HAC}{Proxmox VE, Terraform, Ansible, Hadoop (HDFS, YARN), Hive, HBase, ZooKeeper, Kafka}
+{Cluster de 3 nœuds construit entièrement en code : Terraform crée les VM sur Proxmox, Ansible installe HDFS, YARN, Hive, HBase en haute disponibilité, un quorum ZooKeeper de 3 nœuds et 3 brokers Kafka ; un playbook idempotent par lab.}
 
-\jobrowsolo{\textbf{SignBridge : traduction dialecte tunisien $\leftrightarrow$ langue des signes}}
-\company{Azure AKS, ACR, FastAPI, STT/TTS, BiLSTM, MediaPipe}
-\begin{pubul}{8.19pt}{11.19pt}{9.90pt}
-  \item Développement d'une solution IA inclusive sur AKS : Speech-to-Text $\rightarrow$ Langue des Signes et Langue des Signes $\rightarrow$ Text-to-Speech en temps réel via une architecture microservices.
-\end{pubul}
+\group{IA agentique}
+\proj{TendOlive : agents LLM et bot Microsoft Teams (1\textsuperscript{er} prix, CSTAM 3.0)}{TendOlive}{n8n, agents LLM, RAG hybride (BM25 + E5), FastAPI, bot Microsoft Teams, Docker}
+{Bot Teams qui répond aux questions de l'équipe commerciale à partir d'un pipeline RAG (nDCG@5 = 0,90) ; les chiffres sont calculés par le code, jamais par le LLM ; 223/223 cas limites validés.}
+\proj{Aegis : assistant RAG et agent IA sécurisés}{Aegis}{Python, FastAPI, LangGraph, ChromaDB, Ollama, MCP, Microsoft Entra ID}
+{Recherche hybride (vecteurs + BM25, reranking) avec citations vérifiées ; agent LangGraph avec outils autorisés (MCP) et validation humaine ; permissions par rôle, défense contre l'injection de prompt, journal d'audit ; suivi des tokens, de la latence et du coût de chaque appel ; évaluation hors ligne en CI.}
+\proj{ABS-Agent : agent IA qui trouve la cause racine des incidents}{ABS-Agent}{Python, LiteLLM, API Kubernetes, Prometheus, Alertmanager, Loki, Docker, GitOps}
+{À chaque alerte, l'agent enquête en lecture seule dans un bac à sable (API Kubernetes, Prometheus, Loki), rédige une analyse de cause racine appuyée par les commandes et leurs sorties, puis propose un correctif avec son niveau de risque et un plan de retour arrière ; tout changement passe par une pull request validée par un humain.}
+\proj{Leadsman : agent SRE pour Kubernetes (en cours, version alpha)}{Leadsman}{Python, LangGraph, FastAPI, Helm, PromQL, LogQL, React, Slack, Argo CD}
+{Un coordinateur LangGraph et des sous-agents lisent pods, événements, logs, métriques et historique des déploiements, nomment la cause racine et proposent un correctif parmi 27 playbooks ; dry-run puis approbation humaine (CLI, web ou Slack) ; 5 scénarios de panne injectables sur Kind.}
+\proj{ABS-LLM : tests automatisés des assistants LLM (red teaming)}{ABS-LLM}{Python, Streamlit, API REST, Redis, Prometheus, Grafana}
+{Teste les prompts système sur 12 catégories d'attaques (jailbreak, injection de prompt, sécurité, multi-tours) ; juge d'ensemble (détecteurs + LLM juge) ; file de jobs Redis, métriques Prometheus/Grafana, rapports PDF ; contrôle qualité en CI qui fait échouer le pipeline sous un seuil.}
+\proj{ABS-logsLLM : détection d'anomalies dans les logs par LLM}{ABS-logsLLM}{Python, PyTorch, BERT, Llama 3 8B (LoRA), scikit-learn, GitHub Actions}
+{Construit à partir de LogLLM : BERT encode chaque ligne de log, Llama 3 classe la séquence (HDFS, BGL, Liberty, Thunderbird) ; j'ai ajouté une commande d'évaluation scriptable, des rapports de métriques JSON, des tests unitaires et la CI.}
 
-\end{minipage}}
+\group{DevOps et sécurité}
+\proj{DevSecOps-Platform : chaîne CI/CD sécurisée sur Kubernetes}{DevSecOps-Platform}{Ansible, Vagrant, Kubernetes, Jenkins, Trivy, Semgrep, Gitleaks, Vault, Harbor, Kyverno}
+{Cluster monté par 22 rôles Ansible ; scan de secrets, SAST et scan d'images à chaque push avant publication dans Harbor ; secrets dynamiques Vault, RBAC minimal, politiques Kyverno.}
+\proj{ABS-EFK : logs centralisés sur Kubernetes}{ABS-EFK}{Vagrant, kubeadm, Kubernetes, CRI-O, Calico, Kustomize, Elasticsearch, Fluent Bit, Kibana}
+{Cluster Kubernetes reproductible avec une pile EFK durcie : Fluent Bit en DaemonSet, Elasticsearch en StatefulSet avec rotation ILM (7 jours), NetworkPolicy en zéro confiance, comptes à moindre privilège, overlays dev et prod.}
 
-% ---------------- SIDEBAR ----------------
-\sbox{\sidebox}{\begin{minipage}[t]{58.72mm}\raggedright
+\section{Formation}
+\small
 
-\SH{Compétences}
-\sk{Cloud \& orchestration}{Kubernetes, Docker, Helm, Kubeflow, KServe, MLflow, Proxmox, Longhorn, AWS (EKS), Azure (AKS), GCP (GKE)}
-\sk{IaC \& CI/CD}{Terraform, Ansible, ArgoCD, GitHub Actions, Jenkins}
-\sk{Observabilité \& sécurité}{Prometheus, Grafana, OpenTelemetry, Trivy, SonarQube, Vault, Kyverno}
-\sk{IA Générative \& Agentic AI}{LangChain, LangGraph, n8n, CrewAI, RAG, MCP, Vector Databases (ChromaDB), Prompt Engineering, LLM Orchestration, AI Agents, Multi-Agent Systems}
-\sk{Réseau}{Istio, VPC, VPN/IPSec, DNS, Load Balancing}
-\sk{Langages \& frameworks}{Python, Bash, SQL, Java · FastAPI, Django, Spring Boot}
-\sk{Méthodes}{GitOps, MLOps, DataOps, DevSecOps, LLMOps, Agile/Scrum}
-\sidesep
+\entry
+{Faculté des Sciences de Sfax (FSS)}
+{2022 -- 2027 (prévu)}
+{Diplôme national d'ingénieur en Data Engineering (niveau Master)}
+{Sfax, Tunisie}
 
-\SH{Certifications}
-\begin{pubul}{7.86pt}{11.02pt}{9.08pt}
-  \item Certified Kubernetes Administrator (CKA, Linux Foundation) – en préparation
-  \item NVIDIA Fundamentals of Deep Learning
-\end{pubul}
-\sidesep
+\entry
+{Lycée Mahmoud Megdiche}
+{2022}
+{Baccalauréat Mathématiques, mention Bien}
+{Sfax, Tunisie}
 
-\SH{Langues}
-\begin{pubul}{7.86pt}{11.02pt}{9.08pt}
-  \item Arabe (langue maternelle)
-  \item Français (C1)
-  \item Anglais (B2, Cambridge FCE)
-  \item Allemand (A2)
-\end{pubul}
-\sidesep
+\section{Publication, distinctions et engagement}
+\small
 
-\SH{Publications, distinctions \& engagement}
-\begin{pubul}{7.86pt}{11.02pt}{9.08pt}
-  \item \textbf{Publication} : “Dual-Core Defense : A Neuro-Symbolic Generative Framework for Automated Detection of Zero-Day Hardware Vulnerabilities in SoC Designs”, \textbf{IEEE IECON 2026}, Doha (papier accepté).
-  \item \textbf{1er prix}, IEEE WIEACT 4.0 Challenge ; 2e prix, IEEE PESTGM 7.0 (congrès nationaux).
-  \item \textbf{Programmation compétitive} : IEEEXtreme 18, 19 \& 20 ; TCPC 2023 \& 2024.
-  \item \textbf{Président}, IEEE CIS FSS (2025–2026) ; \textbf{Responsable RH}, GDSC FSS (2024–2025) ; \textbf{Trésorier}, IEEE FSS SB (2024–2025).
-\end{pubul}
-\sidesep
+\begin{itemize}
+\item \textbf{Publication :} \textit{« Dual-Core Defense: A Neuro-Symbolic Generative Framework for Automated Detection of Zero-Day Hardware Vulnerabilities in SoC Designs »}, IEEE IECON 2026, Doha (article accepté).
+\item \textbf{1\textsuperscript{er} prix}, challenge technique CSTAM 3.0 ; \textbf{1\textsuperscript{er} prix}, IEEE WIEACT 4.0 ; \textbf{2\textsuperscript{e} prix}, IEEE PESTGM 7.0.
+\item \textbf{Programmation compétitive :} IEEEXtreme 18, 19 et 20 ; TCPC 2023 et 2024.
+\item \textbf{Chair}, IEEE CIS FSS (2025--2026) ; \textbf{HR Lead}, GDSC FSS (2024--2025) ; \textbf{Trésorier}, IEEE FSS SB (2024--2025).
+\end{itemize}
 
-\SH{Centres d’intérêt}
-\begin{pubul}{7.86pt}{11.02pt}{9.08pt}
-  \item Échecs
-  \item Padel
-  \item Football
-  \item Camping
-\end{pubul}
+\section{Certifications et langues}
+\small
 
-\end{minipage}}
-
-% ---------------- Assemble: main | divider | sidebar ----------------
-\newlength{\mh}\newlength{\md}
-\setlength{\mh}{\ht\mainbox}\ifdim\ht\sidebox>\mh\setlength{\mh}{\ht\sidebox}\fi
-\setlength{\md}{\dp\mainbox}\ifdim\dp\sidebox>\md\setlength{\md}{\dp\sidebox}\fi
-
-\noindent\usebox{\mainbox}%
-\hspace{3.57mm}%
-{\color{linec}\rule[-\md]{0.75pt}{\dimexpr\mh+\md\relax}}%
-\hspace{3.57mm}%
-\usebox{\sidebox}
+\begin{tabular}{@{}p{4.1cm}@{}p{\dimexpr\textwidth-4.1cm\relax}@{}}
+\textbf{Certifications}
+& Microsoft Azure DP-700 -- Fabric Data Engineer Associate $\;\cdot\;$ NVIDIA Fundamentals of Deep Learning $\;\cdot\;$ Cisco CyberOps Associate $\;\cdot\;$ CKA (\textit{en préparation}) \\
+\textbf{Langues}
+& Arabe (langue maternelle) $\;\cdot\;$ Français (C1) $\;\cdot\;$ Anglais (C1, Cambridge B2 First) \\
+\textbf{Centres d'intérêt}
+& Échecs, padel, football, camping \\
+\end{tabular}
 
 \end{document}
