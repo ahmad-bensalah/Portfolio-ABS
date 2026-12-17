@@ -5,6 +5,9 @@ import { motion } from "framer-motion";
 import { skills, uiTranslations, SkillItem } from "../data/userData";
 import { usePortfolio } from "../context/PortfolioContext";
 
+// Version of the tiles in public/assets/skills/. Bump it after changing a tile.
+const SKILL_ICONS_VERSION = 2;
+
 // Icon of a skill, in the GitHub profile style: a rounded tile with the logo inside
 // (dark tile in dark mode, light grey tile in light mode).
 // Profile tiles are used as they are; other logos (or a monogram) are drawn on the same tile.
@@ -12,7 +15,9 @@ const SkillIcon = ({ item, isLight }: { item: SkillItem; isLight: boolean }) => 
   const [failed, setFailed] = useState(false);
   if (item.tile && item.icon && !failed) {
     // Light mode uses the light-grey tiles in /assets/skills/light/ (white logos turned black).
-    const src = isLight ? item.icon.replace("/assets/skills/", "/assets/skills/light/") : item.icon;
+    const file = isLight ? item.icon.replace("/assets/skills/", "/assets/skills/light/") : item.icon;
+    // /assets/* is cached for a year (public/_headers): bump SKILL_ICONS_VERSION when a tile changes.
+    const src = `${file}?v=${SKILL_ICONS_VERSION}`;
     return (
       <img
         src={src}
