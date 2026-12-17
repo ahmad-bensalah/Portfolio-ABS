@@ -127,7 +127,7 @@ const About = () => {
           }`}
         >
           {timeline.map((item, i) => {
-            const hasMore = "more" in item && typeof item.more === "string";
+            const hasMore = Boolean(item.more);
 
             return (
               <motion.div

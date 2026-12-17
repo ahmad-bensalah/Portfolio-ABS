@@ -2,26 +2,29 @@ import projectsRawText from "./projects.txt?raw";
 
 export interface ProjectItem {
   name: string;
-  description: string;
+  pitch: string;        // one-line pitch shown under the name
+  description: string;  // bullet text
   tech: string[];
   github: string;
-  demo?: string;       // YouTube or live demo URL (optional)
-  featured: boolean;   // explicitly set via "featured: yes" in projects.txt
+  demo?: string;        // YouTube or live demo URL (optional)
+  featured: boolean;    // explicitly set via "featured: yes" in projects.txt
+  featuredRank: number; // order in the Featured tab
   category: string;
 }
 
 /**
- * Parses projects.txt dynamically so any edit in projects.txt
- * automatically updates the projects across the entire website.
+ * Parses projects.txt so any edit in projects.txt
+ * updates the projects across the entire website.
  *
  * Supported fields per [PROJECT] block:
- *   category : DevOps | MLOps | Cloud & IaC | Data & Software
+ *   category / category_fr : group name (EN / FR)
  *   featured : yes | no
- *   tech     : comma-separated list
+ *   featured_rank : order in the Featured tab
+ *   tech     : comma-separated list (commas inside parentheses are kept)
  *   github   : GitHub URL (leave empty if none)
  *   demo     : YouTube / live demo URL (leave empty if none)
- *   name_en  / desc_en  : English title & description
- *   name_fr  / desc_fr  : French title & description
+ *   name_en / pitch_en / desc_en : English title, pitch and bullet text
+ *   name_fr / pitch_fr / desc_fr : French title, pitch and bullet text
  */
 export function parseProjectsFromText(rawText: string): { en: ProjectItem[]; fr: ProjectItem[] } {
   const enProjects: ProjectItem[] = [];
@@ -30,18 +33,9 @@ export function parseProjectsFromText(rawText: string): { en: ProjectItem[]; fr:
   const blocks = rawText.split(/\[PROJECT\]/i).slice(1);
 
   for (const block of blocks) {
-    const lines = block.split("\n");
-    let category = "DevOps";
-    let featured = false;
-    let tech: string[] = [];
-    let github = "";
-    let demo = "";
-    let name_en = "";
-    let desc_en = "";
-    let name_fr = "";
-    let desc_fr = "";
+    const fields: Record<string, string> = {};
 
-    for (const rawLine of lines) {
+    for (const rawLine of block.split("\n")) {
       const line = rawLine.trim();
       if (!line || line.startsWith("#")) continue;
 
@@ -49,60 +43,42 @@ export function parseProjectsFromText(rawText: string): { en: ProjectItem[]; fr:
       if (colonIndex === -1) continue;
 
       const key = line.slice(0, colonIndex).trim().toLowerCase();
-      const value = line.slice(colonIndex + 1).trim();
-
-      switch (key) {
-        case "category":
-          category = value;
-          break;
-        case "featured":
-          featured = value.toLowerCase() === "yes";
-          break;
-        case "tech":
-          tech = value.split(",").map((t) => t.trim()).filter(Boolean);
-          break;
-        case "github":
-          github = value;
-          break;
-        case "demo":
-          demo = value;
-          break;
-        case "name_en":
-          name_en = value;
-          break;
-        case "desc_en":
-          desc_en = value;
-          break;
-        case "name_fr":
-          name_fr = value;
-          break;
-        case "desc_fr":
-          desc_fr = value;
-          break;
-      }
+      fields[key] = line.slice(colonIndex + 1).trim();
     }
 
-    if (name_en || name_fr) {
-      enProjects.push({
-        name: name_en || name_fr,
-        description: desc_en || desc_fr,
-        tech,
-        github,
-        ...(demo ? { demo } : {}),
-        featured,
-        category,
-      });
+    const name_en = fields.name_en || "";
+    const name_fr = fields.name_fr || "";
+    if (!name_en && !name_fr) continue;
 
-      frProjects.push({
-        name: name_fr || name_en,
-        description: desc_fr || desc_en,
-        tech,
-        github,
-        ...(demo ? { demo } : {}),
-        featured,
-        category,
-      });
-    }
+    // Split on commas that are not inside parentheses: "Hadoop (HDFS, YARN)" stays one tag.
+    const tech = (fields.tech || "")
+      .split(/,(?![^()]*\))/)
+      .map((t) => t.trim())
+      .filter(Boolean);
+
+    const common = {
+      tech,
+      github: fields.github || "",
+      ...(fields.demo ? { demo: fields.demo } : {}),
+      featured: (fields.featured || "").toLowerCase() === "yes",
+      featuredRank: Number(fields.featured_rank) || 99,
+    };
+
+    enProjects.push({
+      ...common,
+      name: name_en || name_fr,
+      pitch: fields.pitch_en || fields.pitch_fr || "",
+      description: fields.desc_en || fields.desc_fr || "",
+      category: fields.category || "Other",
+    });
+
+    frProjects.push({
+      ...common,
+      name: name_fr || name_en,
+      pitch: fields.pitch_fr || fields.pitch_en || "",
+      description: fields.desc_fr || fields.desc_en || "",
+      category: fields.category_fr || fields.category || "Autres",
+    });
   }
 
   return { en: enProjects, fr: frProjects };

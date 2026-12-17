@@ -1,170 +1,256 @@
 # ==============================================================================
-# AHMED BENSALAH - PROJECTS DATA FILE (PROJECTS.TXT)
+# AHMAD BENSALAH - PROJECTS DATA FILE (PROJECTS.TXT)
 # ==============================================================================
-# You can edit, add, or delete projects directly in this file.
+# Source of truth: the reference CV (CV_Ahmad_Bensalah_Reference).
+# Projects appear on the site in the order of this file.
 # Each project starts with: [PROJECT]
 # Fields:
-#   category : DevOps | AI | Cloud & IaC | Data & Software
-#   featured : yes | no   (shows a ⭐ star badge on the card)
-#   tech     : comma-separated technologies (e.g. Docker, Kubernetes, Python)
-#   github   : GitHub repository URL (leave empty if none)
-#   demo     : YouTube / live demo URL (shows YouTube logo if youtube.com link)
-#   name_en  : English project title
-#   desc_en  : English project description
-#   name_fr  : French project title
-#   desc_fr  : French project description
+#   category    : English group name (used for the filter tabs)
+#   category_fr : French group name
+#   featured    : yes | no   (shows a star badge and the project in the Featured tab)
+#   featured_rank : order in the Featured tab (1 = first)
+#   tech        : comma-separated tools (commas inside parentheses are kept)
+#   github      : GitHub repository URL
+#   demo        : YouTube / live demo URL (optional)
+#   name_en / pitch_en / desc_en : English title, one-line pitch, bullet text
+#   name_fr / pitch_fr / desc_fr : French title, one-line pitch, bullet text
 # ==============================================================================
 
-[PROJECT]
-category: DevOps & Cloud
-featured: no
-tech: Vagrant, Ansible, Hadoop, IaC
-github: https://github.com/ahmad-bensalah/Hadoop_HA_IaC
-demo: 
-name_en: Automated Big Data Cluster (IaC)
-desc_en: Provisioned a 3-node Hadoop 3.3.6 cluster using IaC principles for rapid, reproducible deployment.
-name_fr: Cluster Big Data Automatisé (IaC)
-desc_fr: Déploiement d'un cluster Hadoop 3.3.6 à 3 nœuds basé sur les principes de l'IaC pour un provisionnement rapide et reproductible.
+# ------------------------------------------------------------------------------
+# Data Engineering and data science
+# ------------------------------------------------------------------------------
 
 [PROJECT]
-category: DevOps & Cloud
-featured: no
-tech: Jenkins, Docker, Traefik, Kyverno, ArgoCD
-github: https://github.com/ahmad-bensalah/CI-CD_K8S_Jenkins
-demo: 
-name_en: Kubernetes CI/CD Pipeline
-desc_en: Automated end-to-end deployment with Traefik Ingress and Kyverno admission control for cluster security.
-name_fr: Pipeline CI/CD Kubernetes
-desc_fr: Déploiement automatisé de bout en bout avec Traefik Ingress et contrôle d'admission Kyverno pour la sécurité du cluster.
-
-[PROJECT]
-category: AI
+category: Data Engineering & Data Science
+category_fr: Data Engineering et data science
 featured: yes
-tech: BiLSTM, Mediapipe, TTS, STT, Python
-github: https://github.com/ahmad-bensalah/SignBridge
-demo: 
-name_en: SignBridge
-desc_en: An AI-driven platform enabling two-way translation between Tunisian Dialect and Tunisian Sign Language.
-name_fr: SignBridge
-desc_fr: Plateforme basée sur l'IA assurant la traduction bidirectionnelle entre le dialecte tunisien et la langue des signes tunisienne.
+featured_rank: 1
+tech: Python, Redpanda, Delta Lake, SeaweedFS (S3), PyArrow, DuckDB, Apache Superset
+github: https://github.com/ahmad-bensalah/SolarSkies
+name_en: SolarSkies
+pitch_en: Batch and streaming photovoltaic lakehouse
+desc_en: Personal project. The plant's API is polled every 5 minutes through Redpanda, and monthly PV and weather files land in the bronze layer. The silver layer applies quality rules, quarantine and MERGE. The gold layer (daily yield, weather vs production, performance ratio) is shown in Superset. Lineage, a catalogue and Delta demos (schema evolution, time travel, GDPR erasure with VACUUM, OPTIMIZE and Z-order).
+name_fr: SolarSkies
+pitch_fr: Lakehouse photovoltaïque batch et streaming
+desc_fr: Projet personnel. API de la centrale interrogée toutes les 5 minutes via Redpanda et fichiers mensuels PV et météo vers la couche bronze ; couche silver avec règles de qualité, quarantaine et MERGE ; couche gold (rendement journalier, météo vs production, ratio de performance) dans Superset ; lignage, catalogue et démos Delta (évolution de schéma, time travel, effacement RGPD avec VACUUM, OPTIMIZE et Z-order).
 
 [PROJECT]
-category: AI
-featured: no
-tech: RAG, LLM, Python, LangChain
-github: https://github.com/ahmad-bensalah/Tunisian_Agentic_RAG
-demo: 
-name_en: Tunisian Agentic RAG
-desc_en: An agentic Retrieval-Augmented Generation system built for Tunisian dialect Arabic, enabling context-aware conversational AI.
-name_fr: RAG Agentique Tunisien
-desc_fr: Système de génération augmentée par récupération (RAG) agentique conçu pour le dialecte tunisien, offrant une IA conversationnelle contextuelle.
-
-[PROJECT]
-category: DevOps & Cloud
+category: Data Engineering & Data Science
+category_fr: Data Engineering et data science
 featured: yes
-tech: Kubeflow, MicroK8s, Terraform, Ansible, Proxmox, Longhorn, MinIO, FastAPI
-github: https://github.com/ahmad-bensalah/KubeOlive
-demo: 
-name_en: KubeOlive MLOps Platform
-desc_en: Self-hosted Charmed Kubeflow MLOps platform on Proxmox VE, automated with Terraform and Ansible, with Longhorn storage, GitLab OIDC multi-tenancy, per-user MinIO isolation and Elyra visual pipelines.
-name_fr: Plateforme MLOps KubeOlive
-desc_fr: Plateforme MLOps Charmed Kubeflow auto-hébergée sur Proxmox VE, automatisée avec Terraform et Ansible, avec stockage Longhorn, multi-tenant via GitLab OIDC, isolation MinIO par utilisateur et pipelines visuels Elyra.
+featured_rank: 2
+tech: Python, Neo4j, OpenLineage, dbt, SQLGlot, FastAPI, GraphRAG, MCP
+github: https://github.com/ahmad-bensalah/Konan
+name_en: Konan
+pitch_en: Data lineage copilot for Airflow, Spark and dbt
+desc_en: One lineage graph in Neo4j, down to the column. A GraphRAG copilot in French and English answers only from the graph and says so when it does not know. A read-only MCP server with 11 tools, with protected PII columns. Evaluated on 34 questions: exact context recall of 0.97, against 0.41 and 0.56 for two classic RAG setups, and a Ragas faithfulness of 0.93.
+name_fr: Konan
+pitch_fr: Copilote de lignage de données pour Airflow, Spark et dbt
+desc_fr: Graphe de lignage unique dans Neo4j, jusqu'à la colonne ; copilote GraphRAG en français et en anglais qui ne répond qu'à partir du graphe et le dit quand il ne sait pas ; serveur MCP de 11 outils en lecture seule, colonnes PII protégées ; évalué sur 34 questions : rappel du contexte exact de 0,97 contre 0,41 et 0,56 pour deux RAG classiques, fidélité Ragas de 0,93.
 
 [PROJECT]
-category: DevOps & Cloud
+category: Data Engineering & Data Science
+category_fr: Data Engineering et data science
 featured: no
-tech: Kubernetes, Vagrant, Ansible, Jenkins, Vault, Kyverno, Traefik, Harbor, Trivy
-github: https://github.com/ahmad-bensalah/DevSecOps-Platform
-demo: 
-name_en: DevSecOps Kubernetes Platform
-desc_en: CKS-hardened Kubernetes platform built from bare VMs with 22 Ansible roles, where every push runs SAST, image scanning and Kyverno policy checks before a zero-downtime rollout.
-name_fr: Plateforme Kubernetes DevSecOps
-desc_fr: Plateforme Kubernetes durcie selon les pratiques CKS, construite à partir de VMs via 22 rôles Ansible, où chaque push déclenche analyse SAST, scan d'images et validation Kyverno avant un déploiement sans interruption.
+tech: Kafka, Flink, Iceberg, LangGraph, Qdrant, Langfuse, DeepEval, Ragas
+github: https://github.com/ahmad-bensalah/WriteOps
+name_en: WriteOps
+pitch_en: News lakehouse and AI writing agents
+desc_en: Team project. GDELT news and press releases flow through Kafka and Flink into an Iceberg lakehouse (bronze, silver, gold). A LangGraph agent writes and checks facts with RAG (Qdrant). Journalists' corrections improve the prompts, after evaluation (Langfuse, DeepEval, Ragas) and human approval.
+name_fr: WriteOps
+pitch_fr: Lakehouse d'actualités et agents IA de rédaction
+desc_fr: Projet en équipe : actualités GDELT et communiqués via Kafka et Flink vers un lakehouse Iceberg (bronze, silver, gold) ; agent LangGraph qui rédige et vérifie les faits par RAG (Qdrant) ; les corrections des journalistes améliorent les prompts, après évaluation (Langfuse, DeepEval, Ragas) et validation humaine.
 
 [PROJECT]
-category: DevOps & Cloud
+category: Data Engineering & Data Science
+category_fr: Data Engineering et data science
 featured: yes
-tech: Kubernetes, Helm, ArgoCD, Kyverno, LLM, TypeScript
-github: https://github.com/ahmad-bensalah/DevAIPortal
-demo: 
-name_en: DevAIPortal
-desc_en: Conversational Internal Developer Platform that turns plain-language requests into validated Kubernetes environments via GitOps, Helm blueprints and Kyverno-enforced TTL expiry.
-name_fr: DevAIPortal
-desc_fr: Plateforme développeur interne conversationnelle qui transforme des demandes en langage naturel en environnements Kubernetes validés via GitOps, blueprints Helm et expiration automatique gérée par Kyverno.
+featured_rank: 5
+tech: n8n, PostgreSQL, SARIMAX, XGBoost, FastAPI, LangGraph, LiteLLM, MCP, Docker
+github: https://github.com/ahmad-bensalah/LambdaCast
+name_en: LambdaCast
+pitch_en: Solar production monitoring and forecasting
+desc_en: n8n workflows collect plant, weather and air-quality data into PostgreSQL. AR, ARX, SARIMAX and XGBoost models (test R² of 0.973). A FastAPI dashboard. A LangGraph agent with a 7-tool MCP server queries the data and runs forecasts.
+name_fr: LambdaCast
+pitch_fr: Suivi et prévision de la production solaire
+desc_fr: Workflows n8n qui collectent les données de la centrale, de la météo et de la qualité de l'air dans PostgreSQL ; modèles AR, ARX, SARIMAX et XGBoost (R² de test de 0,973) ; tableau de bord FastAPI ; agent LangGraph avec un serveur MCP de 7 outils qui interroge les données et lance des prévisions.
 
 [PROJECT]
-category: AI
-featured: yes
-tech: n8n, RAG, LLM, Firecrawl, JavaScript
-github: https://github.com/ahmad-bensalah/TendOlive
-demo: 
-name_en: TendOlive RFP Intelligence
-desc_en: Automated tender pipeline (CSTAM 3.0 challenge) that collects public RFPs, matches each requirement against company evidence with RAG, and drafts the proposal deck.
-name_fr: TendOlive – Intelligence Appels d'Offres
-desc_fr: Pipeline automatisé (challenge CSTAM 3.0) qui collecte les appels d'offres publics, vérifie chaque exigence avec un RAG sur la base de connaissances et génère le deck de proposition.
-
-[PROJECT]
-category: AI
+category: Data Engineering & Data Science
+category_fr: Data Engineering et data science
 featured: no
-tech: Agentic RAG, STT, TTS, Flutter, Microservices
-github: https://github.com/ahmad-bensalah/aqura-FSS
-demo: 
-name_en: Aqura AI Platform
-desc_en: Voice-first aquaponics platform (IEEE TSYP13 challenge) combining Agentic RAG and Tunisian dialect speech models to help rural communities save water.
-name_fr: Plateforme IA Aqura
-desc_fr: Plateforme d'aquaponie pilotée par la voix (challenge IEEE TSYP13) combinant RAG agentique et modèles vocaux en dialecte tunisien pour réduire la consommation d'eau.
+tech: Proxmox VE, Terraform, Ansible, Hadoop (HDFS, YARN), Hive, HBase, ZooKeeper, Kafka
+github: https://github.com/ahmad-bensalah/HAC
+name_en: HAC – Hadoop As Code
+pitch_en: Big data cluster as Infrastructure as Code
+desc_en: A 3-node cluster built entirely in code. Terraform creates the VMs on Proxmox. Ansible installs HDFS, YARN, Hive and HBase in high availability, a 3-node ZooKeeper quorum and 3 Kafka brokers. One idempotent playbook per lab.
+name_fr: HAC – Hadoop As Code
+pitch_fr: Cluster big data en Infrastructure as Code
+desc_fr: Cluster de 3 nœuds construit entièrement en code : Terraform crée les VM sur Proxmox, Ansible installe HDFS, YARN, Hive, HBase en haute disponibilité, un quorum ZooKeeper de 3 nœuds et 3 brokers Kafka ; un playbook idempotent par lab.
 
 [PROJECT]
-category: Data & Software
+category: Data Engineering & Data Science
+category_fr: Data Engineering et data science
 featured: no
-tech: Python, Scikit-learn, K-Means, Streamlit, Jupyter
+tech: Python, pandas, scikit-learn, Random Forest
 github: https://github.com/ahmad-bensalah/Churn-Analytica
-demo: 
 name_en: Churn Analytica
-desc_en: End-to-end telecom churn prediction on 7,043 customers, from multi-source data fusion and clustering to supervised models deployed in a Streamlit app.
+pitch_en: Customer churn prediction
+desc_en: End-to-end data science pipeline on 7,043 telecom customers (5 merged CSV sources, 26.5% churn): data preparation, feature selection, churn prediction and retention actions per segment.
 name_fr: Churn Analytica
-desc_fr: Prédiction de bout en bout du churn télécom sur 7 043 clients, de la fusion multi-sources et du clustering aux modèles supervisés déployés dans une application Streamlit.
+pitch_fr: Prédiction de l'attrition client
+desc_fr: Pipeline de data science de bout en bout sur 7 043 clients télécom (5 sources CSV fusionnées, 26,5 % de churn) : préparation, sélection de variables, prédiction du départ et actions de rétention par segment.
+
+# ------------------------------------------------------------------------------
+# Generative AI and agents
+# ------------------------------------------------------------------------------
 
 [PROJECT]
-category: Data & Software
-featured: no
-tech: Angular, Spring Boot, MySQL, JWT, Docker
-github: https://github.com/ahmad-bensalah/Dar-Ettabib
-demo: 
-name_en: Dar Ettabib
-desc_en: Clinical management platform with role-based access for admins, doctors and patients, covering appointments, medical records and messaging.
-name_fr: Dar Ettabib
-desc_fr: Plateforme de gestion clinique avec accès par rôle pour administrateurs, médecins et patients : rendez-vous, dossiers médicaux et messagerie.
+category: Generative AI & Agents
+category_fr: IA générative et agents
+featured: yes
+featured_rank: 3
+tech: n8n, LLM agents, Hybrid RAG (BM25 + E5), FastAPI, Microsoft Teams bot, Docker
+github: https://github.com/ahmad-bensalah/TendOlive
+name_en: TendOlive
+pitch_en: LLM agents and Microsoft Teams bot (1st prize, CSTAM 3.0)
+desc_en: A Teams bot answers the sales team's questions from a RAG pipeline (nDCG@5 = 0.90). Numbers are computed by code, never by the LLM. 223/223 edge cases passed.
+name_fr: TendOlive
+pitch_fr: Agents LLM et bot Microsoft Teams (1er prix, CSTAM 3.0)
+desc_fr: Bot Teams qui répond aux questions de l'équipe commerciale à partir d'un pipeline RAG (nDCG@5 = 0,90) ; les chiffres sont calculés par le code, jamais par le LLM ; 223/223 cas limites validés.
 
 [PROJECT]
-category: Data & Software
-featured: no
-tech: Spring Boot, Angular, MySQL, JPA
-github: https://github.com/ahmad-bensalah/JEE-Hospital-management
-demo: 
-name_en: Hospital Management (JEE)
-desc_en: Spring Boot and Angular web application managing patients, doctors, appointments and consultations on a MySQL database.
-name_fr: Gestion Hospitalière (JEE)
-desc_fr: Application web Spring Boot et Angular pour la gestion des patients, médecins, rendez-vous et consultations sur une base MySQL.
+category: Generative AI & Agents
+category_fr: IA générative et agents
+featured: yes
+featured_rank: 4
+tech: Python, FastAPI, LangGraph, ChromaDB, Ollama, MCP, Microsoft Entra ID
+github: https://github.com/ahmad-bensalah/Aegis
+name_en: Aegis
+pitch_en: Secure RAG assistant and AI agent
+desc_en: Hybrid search (vectors + BM25, reranking) with verified citations. A LangGraph agent with allowed tools (MCP) and human approval. Role-based permissions, prompt-injection defence and an audit log. Tokens, latency and cost are tracked for each call. Offline evaluation runs in CI.
+name_fr: Aegis
+pitch_fr: Assistant RAG et agent IA sécurisés
+desc_fr: Recherche hybride (vecteurs + BM25, reranking) avec citations vérifiées ; agent LangGraph avec outils autorisés (MCP) et validation humaine ; permissions par rôle, défense contre l'injection de prompt, journal d'audit ; suivi des tokens, de la latence et du coût de chaque appel ; évaluation hors ligne en CI.
 
 [PROJECT]
-category: Data & Software
+category: Generative AI & Agents
+category_fr: IA générative et agents
 featured: no
-tech: React, TypeScript, Vite, Tailwind CSS
-github: https://github.com/ahmad-bensalah/Jaco-Mat
-demo: https://ahmedbensalah8603.github.io/Jaco-Mat/
-name_en: JacoMat Pro
-desc_en: Web app that solves systems of linear equations with the iterative Jacobi method, from manual input or CSV upload, with visualizations.
-name_fr: JacoMat Pro
-desc_fr: Application web qui résout des systèmes d'équations linéaires par la méthode itérative de Jacobi, par saisie manuelle ou import CSV, avec visualisations.
+tech: Python, LiteLLM, Kubernetes API, Prometheus, Alertmanager, Loki, Docker, GitOps
+github: https://github.com/ahmad-bensalah/ABS-Agent
+name_en: ABS-Agent
+pitch_en: AI agent that finds the root cause of incidents
+desc_en: On each alert, the agent investigates read-only in a sandbox (Kubernetes API, Prometheus, Loki). It writes a root-cause analysis backed by the commands and their outputs, then proposes a fix with its risk level and a rollback plan. Every change goes through a pull request approved by a human.
+name_fr: ABS-Agent
+pitch_fr: Agent IA qui trouve la cause racine des incidents
+desc_fr: À chaque alerte, l'agent enquête en lecture seule dans un bac à sable (API Kubernetes, Prometheus, Loki), rédige une analyse de cause racine appuyée par les commandes et leurs sorties, puis propose un correctif avec son niveau de risque et un plan de retour arrière ; tout changement passe par une pull request validée par un humain.
 
 [PROJECT]
-category: Data & Software
+category: Generative AI & Agents
+category_fr: IA générative et agents
 featured: no
-tech: C++, SFML
-github: https://github.com/ahmad-bensalah/FlappyZiwziw
-demo: 
-name_en: Flappy Ziwziw
-desc_en: Flappy Bird–inspired game in C++ with SFML, featuring procedurally generated obstacles and real-time scoring.
-name_fr: Flappy Ziwziw
-desc_fr: Jeu inspiré de Flappy Bird développé en C++ avec SFML, avec obstacles générés dynamiquement et score en temps réel.
+tech: Python, LangGraph, FastAPI, Helm, PromQL, LogQL, React, Slack, Argo CD
+github: https://github.com/ahmad-bensalah/Leadsman
+name_en: Leadsman
+pitch_en: SRE agent for Kubernetes (in progress, alpha)
+desc_en: A LangGraph coordinator and sub-agents read pods, events, logs, metrics and deployment history, name the root cause and propose a fix from 27 playbooks. Protected roles and namespaces, a dry-run, then human approval (CLI, web or Slack). 5 failure scenarios can be injected on Kind.
+name_fr: Leadsman
+pitch_fr: Agent SRE pour Kubernetes (en cours, version alpha)
+desc_fr: Un coordinateur LangGraph et des sous-agents lisent pods, événements, logs, métriques et historique des déploiements, nomment la cause racine et proposent un correctif parmi 27 playbooks ; rôles et namespaces protégés, dry-run puis approbation humaine (CLI, web ou Slack) ; 5 scénarios de panne injectables sur Kind.
+
+[PROJECT]
+category: Generative AI & Agents
+category_fr: IA générative et agents
+featured: no
+tech: Python, Streamlit, REST API, Redis, Prometheus, Grafana
+github: https://github.com/ahmad-bensalah/ABS-LLM
+name_en: ABS-LLM
+pitch_en: Automated testing of LLM assistants (red teaming)
+desc_en: Tests system prompts against 12 attack categories (jailbreak, prompt injection, safety, multi-turn). An ensemble judge (detectors + LLM judge). A Redis job queue, Prometheus/Grafana metrics and PDF reports. A quality gate in CI fails the pipeline below a threshold.
+name_fr: ABS-LLM
+pitch_fr: Tests automatisés des assistants LLM (red teaming)
+desc_fr: Teste les prompts système sur 12 catégories d'attaques (jailbreak, injection de prompt, sécurité, multi-tours) ; juge d'ensemble (détecteurs + LLM juge) ; file de jobs Redis, métriques Prometheus/Grafana, rapports PDF ; contrôle qualité en CI qui fait échouer le pipeline sous un seuil.
+
+[PROJECT]
+category: Generative AI & Agents
+category_fr: IA générative et agents
+featured: no
+tech: Python, PyTorch, BERT, Llama 3 8B (LoRA), scikit-learn, GitHub Actions
+github: https://github.com/ahmad-bensalah/ABS-logsLLM
+name_en: ABS-logsLLM
+pitch_en: LLM-based anomaly detection in logs
+desc_en: Built on LogLLM: BERT encodes each log line and Llama 3 classifies the sequence (HDFS, BGL, Liberty, Thunderbird). I added a scriptable evaluation command, JSON metric reports, unit tests and CI.
+name_fr: ABS-logsLLM
+pitch_fr: Détection d'anomalies dans les logs par LLM
+desc_fr: Construit à partir de LogLLM : BERT encode chaque ligne de log, Llama 3 classe la séquence (HDFS, BGL, Liberty, Thunderbird) ; j'ai ajouté une commande d'évaluation scriptable, des rapports de métriques JSON, des tests unitaires et la CI.
+
+[PROJECT]
+category: Generative AI & Agents
+category_fr: IA générative et agents
+featured: no
+tech: Python, MediaPipe, BiLSTM, Whisper, XTTS
+github: https://github.com/ahmad-bensalah/SignBridge
+name_en: SignBridge
+pitch_en: Tunisian Sign Language – Tunisian dialect translation
+desc_en: Real-time translation. MediaPipe tracks 21 hand points, and signs are recognised on 16-frame sequences. An avatar signs. Speech recognition (Whisper) and speech synthesis (XTTS) work in Tunisian dialect.
+name_fr: SignBridge
+pitch_fr: Traduction langue des signes tunisienne – dialecte tunisien
+desc_fr: Traduction en temps réel : suivi de 21 points de la main par MediaPipe, reconnaissance des signes sur des séquences de 16 images, avatar qui signe, reconnaissance vocale (Whisper) et synthèse vocale (XTTS) en dialecte tunisien.
+
+# ------------------------------------------------------------------------------
+# Platforms, DevOps and MLOps
+# ------------------------------------------------------------------------------
+
+[PROJECT]
+category: Platforms, DevOps & MLOps
+category_fr: Plateformes, DevOps et MLOps
+featured: yes
+featured_rank: 6
+tech: Proxmox VE, Terraform, Ansible, Kubernetes, Kubeflow, MLflow, KServe, Istio, Dex, MinIO, Longhorn
+github: https://github.com/ahmad-bensalah/KubeOlive
+name_en: KubeOlive
+pitch_en: Multi-tenant data and AI platform as Infrastructure as Code
+desc_en: Infrastructure provisioned end to end with Terraform and Ansible. Kubeflow with MLflow and KServe serving. Multi-tenancy (GitLab OAuth2 through Dex, Istio), private MinIO storage per user, Longhorn volumes.
+name_fr: KubeOlive
+pitch_fr: Plateforme data et IA multi-tenant en Infrastructure as Code
+desc_fr: Infrastructure provisionnée de bout en bout en Terraform et Ansible ; Kubeflow avec MLflow et serving KServe ; multi-tenancy (GitLab OAuth2 via Dex, Istio), stockage MinIO privé par utilisateur, volumes Longhorn.
+
+[PROJECT]
+category: Platforms, DevOps & MLOps
+category_fr: Plateformes, DevOps et MLOps
+featured: no
+tech: Ansible, Vagrant, Kubernetes, Jenkins, Trivy, Semgrep, Gitleaks, Vault, Harbor, Kyverno
+github: https://github.com/ahmad-bensalah/DevSecOps-Platform
+name_en: DevSecOps-Platform
+pitch_en: Secure CI/CD pipeline on Kubernetes
+desc_en: A cluster set up by 22 Ansible roles. Secret scanning, SAST and image scanning on every push, before publishing to Harbor. Dynamic Vault secrets, minimal RBAC, Kyverno policies.
+name_fr: DevSecOps-Platform
+pitch_fr: Chaîne CI/CD sécurisée sur Kubernetes
+desc_fr: Cluster monté par 22 rôles Ansible ; scan de secrets, SAST et scan d'images à chaque push avant publication dans Harbor ; secrets dynamiques Vault, RBAC minimal, politiques Kyverno.
+
+[PROJECT]
+category: Platforms, DevOps & MLOps
+category_fr: Plateformes, DevOps et MLOps
+featured: no
+tech: Vagrant, kubeadm, Kubernetes, CRI-O, Calico, Kustomize, Elasticsearch, Fluent Bit, Kibana
+github: https://github.com/ahmad-bensalah/ABS-EFK
+name_en: ABS-EFK
+pitch_en: Centralised logs on Kubernetes
+desc_en: A reproducible Kubernetes cluster with a hardened EFK stack: Fluent Bit as a DaemonSet, Elasticsearch as a StatefulSet with ILM rotation (7 days), zero-trust NetworkPolicy, least-privilege accounts, dev and prod overlays.
+name_fr: ABS-EFK
+pitch_fr: Logs centralisés sur Kubernetes
+desc_fr: Cluster Kubernetes reproductible avec une pile EFK durcie : Fluent Bit en DaemonSet, Elasticsearch en StatefulSet avec rotation ILM (7 jours), NetworkPolicy en zéro confiance, comptes à moindre privilège, overlays dev et prod.
+
+[PROJECT]
+category: Platforms, DevOps & MLOps
+category_fr: Plateformes, DevOps et MLOps
+featured: no
+tech: TypeScript, n8n, Helm, Argo CD, Kyverno, Kubernetes
+github: https://github.com/ahmad-bensalah/DevAIPortal
+name_en: DevAIPortal
+pitch_en: Natural-language developer portal
+desc_en: Natural-language requests become Helm blueprints, deployed with GitOps by Argo CD (ApplicationSet). Kyverno enforces Pod Security Standards, the allowed registry, network isolation, quotas and the removal of expired environments.
+name_fr: DevAIPortal
+pitch_fr: Portail développeur en langage naturel
+desc_fr: Les demandes en langage naturel deviennent des blueprints Helm déployés en GitOps par Argo CD (ApplicationSet) ; Kyverno impose les Pod Security Standards, le registre autorisé, l'isolation réseau, les quotas et la suppression des environnements expirés.

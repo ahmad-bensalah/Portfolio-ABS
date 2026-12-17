@@ -14,22 +14,24 @@ const Projects = ({ limit }: { limit?: number }) => {
   const t = uiTranslations[lang].projects;
   const isLight = theme === "light";
 
-  // Categories extracted from projects: ["DevOps", "MLOps", "Data & Software"]
+  // Categories extracted from projects, in file order (the 3 groups of the CV)
   const projectCategories = Array.from(new Set(projectData.map((p) => p.category)));
 
   // Filter projects based on active tab:
   // "featured": projects marked with featured: yes in projects.txt
   // "all": all projects
   // specific category: projects matching category
-  const filteredProjects = projectData.filter((p) => {
-    if (activeCategory === "featured") {
-      return p.featured === true;
-    }
-    if (activeCategory === "all") {
-      return true;
-    }
-    return p.category === activeCategory;
-  });
+  const filteredProjects = projectData
+    .filter((p) => {
+      if (activeCategory === "featured") {
+        return p.featured === true;
+      }
+      if (activeCategory === "all") {
+        return true;
+      }
+      return p.category === activeCategory;
+    })
+    .sort((a, b) => (activeCategory === "featured" ? a.featuredRank - b.featuredRank : 0));
 
   // Display projects (in featured and all we display all matching without limit)
   const displayProjects =
@@ -177,6 +179,16 @@ const Projects = ({ limit }: { limit?: number }) => {
                     </span>
                   )}
                 </div>
+
+                {project.pitch && (
+                  <p
+                    className={`text-sm font-bold mb-3 ${
+                      isLight ? "text-blue-600" : "text-blue-400"
+                    }`}
+                  >
+                    {project.pitch}
+                  </p>
+                )}
 
                 <p
                   className={`text-base mb-6 flex-grow leading-relaxed ${

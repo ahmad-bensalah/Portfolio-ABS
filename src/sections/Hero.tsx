@@ -70,8 +70,17 @@ const Hero = ({ onTabChange, uiType }: HeroProps) => {
                 isLight ? "text-slate-500" : "text-zinc-500"
               }`}
             >
-              {personalInfo.role}
+              {personalInfo.role.split(" – ")[0]}
             </span>
+            {personalInfo.role.includes(" – ") && (
+              <span
+                className={`block mt-3 text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight leading-snug transition-colors ${
+                  isLight ? "text-slate-500" : "text-zinc-500"
+                }`}
+              >
+                {personalInfo.role.split(" – ").slice(1).join(" – ")}
+              </span>
+            )}
           </motion.h1>
 
           {/* Description */}

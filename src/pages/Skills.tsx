@@ -1,8 +1,34 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { skills, uiTranslations } from "../data/userData";
+import { skills, uiTranslations, SkillItem } from "../data/userData";
 import { usePortfolio } from "../context/PortfolioContext";
+
+// Icon of a skill; falls back to a monogram when there is no icon or it fails to load.
+const SkillIcon = ({ item, isLight }: { item: SkillItem; isLight: boolean }) => {
+  const [failed, setFailed] = useState(false);
+  if (!item.icon || failed) {
+    const letters = item.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2);
+    return (
+      <span
+        className={`w-full h-full rounded-lg flex items-center justify-center text-xs sm:text-sm font-black ${
+          isLight ? "bg-blue-50 text-blue-600" : "bg-blue-500/10 text-blue-400"
+        }`}
+      >
+        {letters}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={item.icon}
+      alt={item.name}
+      onError={() => setFailed(true)}
+      className={`w-full h-full object-contain ${item.invertDark && !isLight ? "invert" : ""}`}
+    />
+  );
+};
 
 const Skills = () => {
   const { lang, theme } = usePortfolio();
@@ -56,7 +82,7 @@ const Skills = () => {
             >
               <div className="flex items-center gap-4 mb-6">
                 <h3 className="text-sm font-black text-blue-600 uppercase tracking-widest pl-3 border-l-2 border-blue-600">
-                  {categoryGroup.category}
+                  {lang === "fr" ? categoryGroup.categoryFr : categoryGroup.category}
                 </h3>
               </div>
 
@@ -74,13 +100,7 @@ const Skills = () => {
                     }`}
                   >
                     <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">
-                      <img
-                        src={item.icon}
-                        alt={item.name}
-                        className={`w-full h-full object-contain ${
-                          item.invertDark && !isLight ? "invert" : ""
-                        }`}
-                      />
+                      <SkillIcon item={item} isLight={isLight} />
                     </div>
                     <span
                       className={`text-[10px] sm:text-xs font-bold transition-colors text-center uppercase tracking-tighter ${
@@ -89,7 +109,7 @@ const Skills = () => {
                           : "text-zinc-500 group-hover:text-white"
                       }`}
                     >
-                      {item.name}
+                      {lang === "fr" && item.nameFr ? item.nameFr : item.name}
                     </span>
                   </motion.div>
                 ))}

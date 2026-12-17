@@ -62,15 +62,8 @@
 
   <!-- CV Files -->
   <url>
-    <loc>https://ahmad-bensalah.pages.dev/portf_cv_en.pdf</loc>
-    <lastmod>2025-01-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://ahmad-bensalah.pages.dev/portf_cv_fr.pdf</loc>
-    <lastmod>2025-01-22</lastmod>
+    <loc>https://ahmad-bensalah.pages.dev/CV_Ahmad_Bensalah.pdf</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
