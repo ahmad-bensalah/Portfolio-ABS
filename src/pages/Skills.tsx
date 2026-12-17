@@ -5,14 +5,17 @@ import { motion } from "framer-motion";
 import { skills, uiTranslations, SkillItem } from "../data/userData";
 import { usePortfolio } from "../context/PortfolioContext";
 
-// Icon of a skill, in the GitHub profile style: a dark rounded tile with the logo inside.
+// Icon of a skill, in the GitHub profile style: a rounded tile with the logo inside
+// (dark tile in dark mode, light grey tile in light mode).
 // Profile tiles are used as they are; other logos (or a monogram) are drawn on the same tile.
-const SkillIcon = ({ item }: { item: SkillItem }) => {
+const SkillIcon = ({ item, isLight }: { item: SkillItem; isLight: boolean }) => {
   const [failed, setFailed] = useState(false);
   if (item.tile && item.icon && !failed) {
+    // Light mode uses the light-grey tiles in /assets/skills/light/ (white logos turned black).
+    const src = isLight ? item.icon.replace("/assets/skills/", "/assets/skills/light/") : item.icon;
     return (
       <img
-        src={item.icon}
+        src={src}
         alt={item.name}
         onError={() => setFailed(true)}
         className="w-full h-full object-contain"
@@ -107,7 +110,7 @@ const Skills = () => {
                     }`}
                   >
                     <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">
-                      <SkillIcon item={item} />
+                      <SkillIcon item={item} isLight={isLight} />
                     </div>
                     <span
                       className={`text-[10px] sm:text-xs font-bold transition-colors text-center uppercase tracking-tighter ${

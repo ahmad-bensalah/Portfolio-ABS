@@ -28,7 +28,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       const savedTheme = localStorage.getItem("portfolio-theme") as Theme;
       if (savedTheme === "dark" || savedTheme === "light") return savedTheme;
     }
-    return "dark"; // default dark theme as in original design
+    return "light"; // default theme for new visitors (a saved choice still wins)
   });
 
   const setLang = (newLang: Language) => {
