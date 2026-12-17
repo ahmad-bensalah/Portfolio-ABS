@@ -5,28 +5,35 @@ import { motion } from "framer-motion";
 import { skills, uiTranslations, SkillItem } from "../data/userData";
 import { usePortfolio } from "../context/PortfolioContext";
 
-// Icon of a skill; falls back to a monogram when there is no icon or it fails to load.
-const SkillIcon = ({ item, isLight }: { item: SkillItem; isLight: boolean }) => {
+// Icon of a skill, in the GitHub profile style: a dark rounded tile with the logo inside.
+// Profile tiles are used as they are; other logos (or a monogram) are drawn on the same tile.
+const SkillIcon = ({ item }: { item: SkillItem }) => {
   const [failed, setFailed] = useState(false);
-  if (!item.icon || failed) {
-    const letters = item.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2);
+  if (item.tile && item.icon && !failed) {
     return (
-      <span
-        className={`w-full h-full rounded-lg flex items-center justify-center text-xs sm:text-sm font-black ${
-          isLight ? "bg-blue-50 text-blue-600" : "bg-blue-500/10 text-blue-400"
-        }`}
-      >
-        {letters}
-      </span>
+      <img
+        src={item.icon}
+        alt={item.name}
+        onError={() => setFailed(true)}
+        className="w-full h-full object-contain"
+      />
     );
   }
   return (
-    <img
-      src={item.icon}
-      alt={item.name}
-      onError={() => setFailed(true)}
-      className={`w-full h-full object-contain ${item.invertDark && !isLight ? "invert" : ""}`}
-    />
+    <span className="w-full h-full rounded-[23%] bg-[#242938] flex items-center justify-center p-[22%]">
+      {item.icon && !failed ? (
+        <img
+          src={item.icon}
+          alt={item.name}
+          onError={() => setFailed(true)}
+          className={`w-full h-full object-contain ${item.invertDark ? "invert" : ""}`}
+        />
+      ) : (
+        <span className="text-[10px] sm:text-xs font-black text-sky-300">
+          {item.name.replace(/[^A-Za-z0-9]/g, "").slice(0, 2)}
+        </span>
+      )}
+    </span>
   );
 };
 
@@ -100,7 +107,7 @@ const Skills = () => {
                     }`}
                   >
                     <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">
-                      <SkillIcon item={item} isLight={isLight} />
+                      <SkillIcon item={item} />
                     </div>
                     <span
                       className={`text-[10px] sm:text-xs font-bold transition-colors text-center uppercase tracking-tighter ${
