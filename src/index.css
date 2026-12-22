@@ -174,14 +174,18 @@ html.light [class*="hover:border-blue"]:hover { border-color: #1d1b18; }
 html.dark [class*="hover:border-blue"]:hover { border-color: #3f9a4d; }
 
 /* links and titles: ink text over a pale-green marker band, like the wordmark */
-html.light [class*="hover:text-blue"]:hover,
-html.light .group:hover [class*="group-hover:text-blue"] {
-  color: #1d1b18;
-  text-decoration-line: underline;
+/* the band's colour and shape are set before hover, so turning it on never fades in from the text colour */
+html.light [class*="hover:text-blue"],
+html.light [class*="group-hover:text-blue"] {
   text-decoration-color: #b2d491;
   text-decoration-thickness: 0.42em;
   text-underline-offset: -0.22em;
   text-decoration-skip-ink: none;
+}
+html.light [class*="hover:text-blue"]:hover,
+html.light .group:hover [class*="group-hover:text-blue"] {
+  color: #1d1b18;
+  text-decoration-line: underline;
 }
 
 /* menu items: a solid pale-green fill instead of a faint tint */
