@@ -1,34 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #050505;
-  --foreground: #ffffff;
-  --primary: #3b82f6;
-  --muted: #a1a1aa;
-  --border: #18181b;
+  --background: #0b0c11;
+  --foreground: #f2f3f5;
+  --primary: #3f9a4d;
+  --muted: #9699a3;
+  --border: #23262d;
   --card-bg: rgba(255, 255, 255, 0.02);
   --card-border: rgba(255, 255, 255, 0.08);
 }
 
 html.light {
-  --background: #f8fafc;
-  --foreground: #09090b;
-  --primary: #2563eb;
-  --muted: #64748b;
-  --border: #e2e8f0;
+  --background: #f4ebe0;
+  --foreground: #1d1b18;
+  --primary: #3f7a2a;
+  --muted: #6f6961;
+  --border: #ddd3c5;
   --card-bg: rgba(255, 255, 255, 0.85);
   --card-border: rgba(0, 0, 0, 0.08);
 }
 
 html.dark {
-  --background: #050505;
-  --foreground: #ffffff;
-  --primary: #3b82f6;
-  --muted: #a1a1aa;
-  --border: #18181b;
+  --background: #0b0c11;
+  --foreground: #f2f3f5;
+  --primary: #3f9a4d;
+  --muted: #9699a3;
+  --border: #23262d;
   --card-bg: rgba(255, 255, 255, 0.02);
   --card-border: rgba(255, 255, 255, 0.08);
 }
@@ -36,7 +36,8 @@ html.dark {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
@@ -120,28 +121,28 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.35);
+  background: rgba(63, 154, 77, 0.35);
   border-radius: 999px;
   transition: background 0.2s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(59, 130, 246, 0.7);
+  background: rgba(63, 154, 77, 0.7);
 }
 
 /* Light mode scrollbar */
 html.light ::-webkit-scrollbar-thumb {
-  background: rgba(37, 99, 235, 0.3);
+  background: rgba(63, 122, 42, 0.3);
 }
 
 html.light ::-webkit-scrollbar-thumb:hover {
-  background: rgba(37, 99, 235, 0.6);
+  background: rgba(63, 122, 42, 0.6);
 }
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(59, 130, 246, 0.35) transparent;
+  scrollbar-color: rgba(63, 154, 77, 0.35) transparent;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -151,3 +152,12 @@ html.light ::-webkit-scrollbar-thumb:hover {
     transition: box-shadow 0.3s ease, transform 0.3s ease;
   }
 }
+/* ── Lesson-sheet theme: outlined cards and buttons with a hard offset shadow ── */
+:root { --edge: #9a9da6; --drop: #3f9a4d; }
+html.light { --edge: #46413b; --drop: #1d1b18; }
+.shadow-xl, .shadow-lg, .shadow-2xl {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 1.5px 2.5px 0 var(--drop) !important;
+  border: 0.8px solid var(--edge);
+}
+html.light ::selection { background: #cfe3b2; color: #1d1b18; }
+html.dark ::selection { background: #1a3320; color: #f2f3f5; }

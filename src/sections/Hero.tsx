@@ -60,13 +60,13 @@ const Hero = ({ onTabChange, uiType }: HeroProps) => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.8, ease: "circOut" }}
-            className={`text-4xl sm:text-6xl lg:text-8xl font-black leading-[0.9] tracking-tighter ${
+            className={`text-4xl sm:text-6xl lg:text-7xl font-extrabold leading-[0.95] tracking-tight ${
               isLight ? "text-slate-900" : "text-white"
             }`}
           >
             <span className="block">{personalInfo.name}</span>
             <span
-              className={`block text-3xl sm:text-5xl lg:text-7xl transition-colors ${
+              className={`block mt-2 text-2xl sm:text-4xl lg:text-5xl transition-colors ${
                 isLight ? "text-slate-500" : "text-zinc-500"
               }`}
             >
@@ -74,7 +74,7 @@ const Hero = ({ onTabChange, uiType }: HeroProps) => {
             </span>
             {personalInfo.role.includes(" – ") && (
               <span
-                className={`block mt-3 text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight leading-snug transition-colors ${
+                className={`block mt-3 text-lg sm:text-xl lg:text-2xl font-bold tracking-tight leading-snug transition-colors ${
                   isLight ? "text-slate-500" : "text-zinc-500"
                 }`}
               >
@@ -88,7 +88,7 @@ const Hero = ({ onTabChange, uiType }: HeroProps) => {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className={`text-lg md:text-xl leading-relaxed max-w-lg ${
+            className={`text-base md:text-lg leading-relaxed max-w-xl ${
               isLight ? "text-slate-600" : "text-zinc-400"
             }`}
           >
@@ -115,10 +115,10 @@ const Hero = ({ onTabChange, uiType }: HeroProps) => {
                   document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
                 }
               }}
-              className={`flex-1 sm:flex-none px-6 py-3.5 rounded-full font-black text-base active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 group shadow-xl ${
+              className={`flex-1 sm:flex-none px-6 py-3.5 rounded-full font-black text-sm sm:text-base whitespace-nowrap active:scale-95 transition-all duration-300 flex items-center justify-center gap-2 group shadow-xl ${
                 isLight
-                  ? "bg-slate-900 text-white hover:bg-slate-800 shadow-slate-900/10"
-                  : "bg-white text-black hover:bg-zinc-100 shadow-white/10"
+                  ? "bg-slate-50 text-slate-900 hover:bg-white"
+                  : "bg-slate-900 text-white hover:bg-slate-800"
               }`}
             >
               {t.selectedWorks}
@@ -135,7 +135,7 @@ const Hero = ({ onTabChange, uiType }: HeroProps) => {
                   document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
                 }
               }}
-              className="flex-1 sm:flex-none px-6 py-3.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-black text-base transition-all duration-300 flex items-center justify-center gap-2 group shadow-xl shadow-blue-500/20 active:scale-95"
+              className={`flex-1 sm:flex-none px-5 py-3.5 rounded-full font-black text-sm sm:text-base whitespace-nowrap transition-all duration-300 flex items-center justify-center gap-2 group shadow-xl active:scale-95 ${isLight ? "bg-blue-200 hover:bg-blue-300 text-slate-900" : "bg-blue-900 hover:bg-blue-800 text-white"}`}
             >
               {t.getInTouch}
               <Send className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" size={18} />
