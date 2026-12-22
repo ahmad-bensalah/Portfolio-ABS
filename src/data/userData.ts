@@ -539,6 +539,6 @@ export const projectData = parsedProjects.en;
 
 // Reference CV (French). Same file for both languages.
 export const resume = {
-  en: "/CV_Ahmad_Bensalah.pdf",
+  en: "/CV_Ahmad_Bensalah_EN.pdf",
   fr: "/CV_Ahmad_Bensalah.pdf",
 };
