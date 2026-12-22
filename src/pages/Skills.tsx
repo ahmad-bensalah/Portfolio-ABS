@@ -108,10 +108,10 @@ const Skills = () => {
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ delay: index * 0.05, duration: 0.3 }}
-                    className={`group flex flex-col items-center gap-2 p-2.5 rounded-2xl border transition-all duration-300 ${
+                    className={`tool-tile group flex flex-col items-center gap-2 p-2.5 rounded-2xl border ${
                       isLight
-                        ? "border-slate-100 bg-slate-50/80 hover:bg-white hover:border-slate-300 shadow-xs"
-                        : "border-white/5 bg-white/[0.02] hover:bg-white/[0.05]"
+                        ? "border-slate-200 bg-slate-50/80"
+                        : "border-white/5 bg-white/[0.02]"
                     }`}
                   >
                     <div className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center">

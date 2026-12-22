@@ -196,3 +196,10 @@ html.dark [class*="hover:bg-blue-500/10"]:hover { background-color: #1a3320; }
 @media (prefers-reduced-motion: reduce) {
   [class*="hover:border-blue"]:hover, .shadow-xl:hover, .shadow-xl:active { transform: none !important; }
 }
+
+/* tool tiles in "My Stack": lift like a key, with the hard shadow */
+.tool-tile { transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease, background-color 0.15s ease; }
+.tool-tile:hover { transform: translate(-1px, -2px) !important; box-shadow: 1.5px 2.5px 0 var(--drop); }
+html.light .tool-tile:hover { border-color: #1d1b18; background-color: #f9f2e8; }
+html.dark .tool-tile:hover { border-color: #3f9a4d; background-color: rgb(63 154 77 / 0.12); }
+@media (prefers-reduced-motion: reduce) { .tool-tile:hover { transform: none !important; } }
