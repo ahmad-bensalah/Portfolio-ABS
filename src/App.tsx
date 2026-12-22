@@ -44,7 +44,7 @@ const App = () => {
   return (
     <div
       className={`w-full min-h-screen relative transition-colors duration-500 ${
-        isLight ? "bg-[#f8fafc] text-slate-900" : "bg-[#050505] text-white"
+        isLight ? "bg-[#f4ebe0] text-slate-900" : "bg-[#0b0c11] text-white"
       }`}
     >
       <GlobalBackground />

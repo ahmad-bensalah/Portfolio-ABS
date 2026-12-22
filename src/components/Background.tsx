@@ -7,36 +7,18 @@ const GlobalBackground = () => {
   return (
     <div
       className={`fixed inset-0 z-0 pointer-events-none overflow-hidden transition-colors duration-500 ${
-        isLight ? "bg-[#f8fafc]" : "bg-[#050505]"
+        isLight ? "bg-[#f4ebe0]" : "bg-[#0b0c11]"
       }`}
     >
       {/* Technical Grid Overlay */}
       <div 
-        className={`absolute inset-0 transition-opacity duration-500 ${isLight ? "opacity-[0.04]" : "opacity-[0.03]"}`} 
+        className={`absolute inset-0 transition-opacity duration-500 ${isLight ? "opacity-[0.06]" : "opacity-[0.035]"}`} 
         style={{ 
-          backgroundImage: `linear-gradient(to right, ${isLight ? "#000000" : "#ffffff"} 1px, transparent 1px), linear-gradient(to bottom, ${isLight ? "#000000" : "#ffffff"} 1px, transparent 1px)`,
-          backgroundSize: '40px 40px' 
+          backgroundImage: `linear-gradient(to right, ${isLight ? "#46413b" : "#ffffff"} 1px, transparent 1px), linear-gradient(to bottom, ${isLight ? "#46413b" : "#ffffff"} 1px, transparent 1px)`,
+          backgroundSize: '24px 24px' 
         }} 
       />
       
-      {/* Central Atmosphere Glow */}
-      <div
-        className={`absolute top-1/2 left-1/2 w-[60%] h-[60%] blur-[120px] rounded-full animate-pulse-slow transition-colors duration-500 ${
-          isLight ? "bg-blue-400/20" : "bg-blue-600/15"
-        }`}
-      />
-      
-      {/* Radial Vignette */}
-      <div
-        className={`absolute inset-0 transition-opacity duration-500 ${
-          isLight
-            ? "bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-transparent via-slate-100/40 to-slate-200/80 opacity-60"
-            : "bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-transparent via-black/40 to-black opacity-90"
-        }`}
-      />
-      
-      {/* Noise Texture */}
-      <div className="absolute inset-0 opacity-[0.02] mix-blend-overlay bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
     </div>
   );
 };
