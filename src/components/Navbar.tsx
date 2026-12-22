@@ -174,7 +174,7 @@ const Navbar = ({}: Props) => {
                   {/* Tooltip for inactive items */}
                   {!isActive && (
                     <span
-                      className={`absolute -top-10 left-1/2 -translate-x-1/2 px-3 py-1 text-xs font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border whitespace-nowrap shadow-md ${
+                      className={`absolute top-full mt-3 left-1/2 z-50 -translate-x-1/2 px-3 py-1 text-xs font-bold rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none border whitespace-nowrap shadow-md ${
                         isLight
                           ? "bg-white text-slate-800 border-slate-200"
                           : "bg-zinc-800 text-white border-white/5"
